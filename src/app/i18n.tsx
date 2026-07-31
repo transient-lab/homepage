@@ -19,7 +19,7 @@ type Member = {
 
 type Dict = {
   nav: { cta: string };
-  hero: { subtitle: string; ctaPrimary: string; ctaSecondary: string };
+  hero: { eyebrow: string; subtitle: string; ctaPrimary: string; ctaSecondary: string };
   about: {
     headline: string[];
     body: string;
@@ -41,6 +41,12 @@ type Dict = {
     trackRecord: { year: string; items: string[] }[];
   };
   contact: { headline: string[]; body: string; address: string };
+  footer: {
+    company: string;
+    ceo: string;
+    bizNumber: string;
+    address: string;
+  };
   meta: { title: string };
 };
 
@@ -48,6 +54,7 @@ export const CONTENT: Record<Locale, Dict> = {
   ko: {
     nav: { cta: "문의하기" },
     hero: {
+      eyebrow: "음원 제작 협업 플랫폼",
       subtitle:
         "음악을 함께 만드는 방식을 바꿉니다.\nTransient Lab은 인간의 창작과 협업을 지원하는 오디오 소프트웨어를 개발합니다.",
       ctaPrimary: "제품 둘러보기",
@@ -145,7 +152,13 @@ export const CONTENT: Record<Locale, Dict> = {
     contact: {
       headline: ["함께하고 싶다면", "언제든 연락주세요."],
       body: "투자, 협업, 채용 등 어떤 이야기든 환영합니다.",
-      address: "대전광역시 유성구 어은로 52번길 13 지하3호, 4호, 5호",
+      address: "대전광역시 유성구 계룡로105번길 15, 2층 203-S192호 (봉명동, 한진오피스텔)",
+    },
+    footer: {
+      company: "(주)트랜지언트랩",
+      ceo: "대표 이서진",
+      bizNumber: "사업자등록번호 743-88-03612",
+      address: "대전광역시 유성구 계룡로105번길 15, 2층 203-S192호 (봉명동, 한진오피스텔)",
     },
     meta: { title: "Transient Lab | Make Change in Music Industry" },
   },
@@ -153,6 +166,7 @@ export const CONTENT: Record<Locale, Dict> = {
   en: {
     nav: { cta: "Get in Touch" },
     hero: {
+      eyebrow: "Music Collaboration Platform",
       subtitle:
         "Changing how music gets made together.\nTransient Lab builds audio software for human creativity and collaboration.",
       ctaPrimary: "Explore Products",
@@ -259,7 +273,15 @@ export const CONTENT: Record<Locale, Dict> = {
     contact: {
       headline: ["Want to work with us?", "Reach out anytime."],
       body: "Investment, partnership, hiring — any conversation is welcome.",
-      address: "B3–5, 13 Eoeun-ro 52beon-gil, Yuseong-gu, Daejeon, Republic of Korea",
+      address:
+        "203-S192, 2F, 15 Gyeryong-ro 105beon-gil, Yuseong-gu, Daejeon, Republic of Korea",
+    },
+    footer: {
+      company: "Transient Lab Inc.",
+      ceo: "CEO Lee Seojin",
+      bizNumber: "Business Registration No. 743-88-03612",
+      address:
+        "203-S192, 2F, 15 Gyeryong-ro 105beon-gil, Yuseong-gu, Daejeon, Republic of Korea",
     },
     meta: { title: "Transient Lab | Make Change in Music Industry" },
   },

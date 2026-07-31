@@ -26,6 +26,13 @@ function Reveal({ children, className }: { children: ReactNode; className?: stri
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Already in view (e.g. above the fold): reveal right away so content is
+    // never stuck hidden if the tab is backgrounded and the observer throttled.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setShown(true);
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -45,6 +52,31 @@ function Reveal({ children, className }: { children: ReactNode; className?: stri
       className={`reveal${shown ? " is-visible" : ""}${className ? " " + className : ""}`}
     >
       {children}
+    </div>
+  );
+}
+
+// Static monochrome waveform — audio identity without an image asset.
+const WAVE_BARS = [
+  0.2, 0.35, 0.5, 0.3, 0.65, 0.85, 0.55, 0.4, 0.7, 1, 0.6, 0.45, 0.3, 0.5,
+  0.75, 0.9, 0.5, 0.35, 0.6, 0.8, 0.55, 0.3, 0.45, 0.7, 0.95, 0.65, 0.4, 0.25,
+  0.5, 0.7, 0.5, 0.35, 0.6, 0.85, 0.6, 0.4, 0.55, 0.75, 0.5, 0.3, 0.45, 0.65,
+  0.9, 0.55, 0.35, 0.5, 0.7, 0.45, 0.3, 0.4, 0.6, 0.5, 0.35, 0.25, 0.4, 0.3,
+];
+
+function Waveform() {
+  return (
+    <div
+      className="mt-16 flex items-center justify-center gap-[3px] h-10 opacity-20"
+      aria-hidden="true"
+    >
+      {WAVE_BARS.map((h, i) => (
+        <span
+          key={i}
+          className="w-[3px] rounded-full bg-primary"
+          style={{ height: `${Math.max(10, h * 100)}%` }}
+        />
+      ))}
     </div>
   );
 }
@@ -221,6 +253,9 @@ function Hero() {
   return (
     <section className="min-h-dvh flex items-center justify-center pt-16 pb-16">
       <Reveal className="max-w-6xl mx-auto px-6 text-center">
+        <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-5">
+          {t.hero.eyebrow}
+        </p>
         <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
           Make Change in
           <br />
@@ -246,6 +281,8 @@ function Hero() {
             {t.hero.ctaSecondary}
           </a>
         </div>
+
+        <Waveform />
       </Reveal>
     </section>
   );
@@ -459,18 +496,32 @@ function Contact() {
 /* ───────────────────────── Footer ─────────────────────── */
 
 function Footer() {
+  const { t } = useLang();
+
   return (
     <footer className="border-t border-border py-12">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-8">
           <div>
-            <Image src="/logo.webp" alt="Transient Lab" width={140} height={36} className="h-7 w-auto mb-2" />
-            <p className="text-xs text-muted">
-              &copy; {new Date().getFullYear()} Transient Lab. All rights reserved.
-            </p>
+            <Image src="/logo.webp" alt="Transient Lab" width={140} height={36} className="h-7 w-auto" />
+            <div className="mt-4 space-y-1 text-xs text-muted leading-relaxed">
+              <p>
+                {t.footer.company}
+                <span className="mx-2 opacity-40">|</span>
+                {t.footer.ceo}
+                <span className="mx-2 opacity-40">|</span>
+                {t.footer.bizNumber}
+              </p>
+              <p>{t.footer.address}</p>
+              <p>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary transition-colors">
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 md:pt-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -482,6 +533,10 @@ function Footer() {
             ))}
           </div>
         </div>
+
+        <p className="mt-10 pt-6 border-t border-border text-xs text-muted">
+          &copy; {new Date().getFullYear()} Transient Lab Inc. All rights reserved.
+        </p>
       </div>
     </footer>
   );
