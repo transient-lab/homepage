@@ -600,7 +600,15 @@ function Products() {
 
           <div className="grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-12 items-center">
             <div>
-              <h3 className="text-2xl md:text-3xl font-bold mb-2">MixLab</h3>
+              <h3 className="mb-3">
+                <Image
+                  src="/brands/mixlab-white.svg"
+                  alt="MixLab"
+                  width={292}
+                  height={70}
+                  className="h-9 md:h-10 w-auto"
+                />
+              </h3>
               <p className="text-sm text-white/60 mb-5">{t.products.tagline}</p>
               <p className="text-sm text-white/80 leading-relaxed mb-8">{t.products.description}</p>
 
