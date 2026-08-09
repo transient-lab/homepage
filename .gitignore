@@ -5,3 +5,9 @@ node_modules
 .claude
 .vercel
 .gstack/
+
+# local board storage (dev fallback)
+.data/
+
+# env files
+.env*
