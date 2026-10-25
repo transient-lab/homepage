@@ -78,8 +78,8 @@ export const CONTENT: Record<Locale, Dict> = {
     },
     about: {
       imageAlt: "믹서의 노브와 페이더 클로즈업",
-      headline: ["모든 창작에는 협업의 표준이 생겼습니다.", "음악만 빼고."],
-      body: "디자인에는 Figma, 영상에는 Frame.io, 코드에는 GitHub. 창작 분야마다 함께 일하는 방식을 다시 설계한 도구가 나왔고, 그 도구들은 산업의 표준이 됐습니다. 음원 제작에는 아직 그 자리가 비어 있습니다. Transient Lab은 창작자들이 함께 만드는 방식을 바꾸고, 음악 협업의 표준을 만듭니다.",
+      headline: ["{logo}은 음원 제작 협업의", "표준을 만들고 있습니다."],
+      body: "디자인에는 Figma, 영상에는 Frame.io, 코드에는 GitHub. 창작 분야마다 함께 일하는 방식을 다시 설계한 도구가 나왔고, 그 도구들은 산업의 표준이 됐습니다. 음원 제작에는 아직 그 자리가 비어 있습니다. Transient Lab은 창작자들이 함께 만드는 방식을 다시 설계합니다.",
       precedents: [
         { field: "디자인", name: "Figma", meta: "EST. 2012", logo: "/brands/figma-full.png" },
         { field: "영상", name: "Frame.io", meta: "EST. 2014", logo: "/brands/frameio-full.png" },
@@ -207,8 +207,8 @@ export const CONTENT: Record<Locale, Dict> = {
     },
     about: {
       imageAlt: "Close-up of mixer knobs and faders",
-      headline: ["Every creative field has a way to collaborate.", "Except music."],
-      body: "Design has Figma. Video has Frame.io. Code has GitHub. Each craft got a tool that redesigned how people work together, and those tools became the industry standard. Music production still has an empty seat. Transient Lab is rebuilding how creators make things together and building the standard for music collaboration.",
+      headline: ["{logo} is building", "the standard for music collaboration."],
+      body: "Design has Figma. Video has Frame.io. Code has GitHub. Each craft got a tool that redesigned how people work together, and those tools became the industry standard. Music production still has an empty seat. Transient Lab is redesigning how creators make things together.",
       precedents: [
         { field: "Design", name: "Figma", meta: "EST. 2012", logo: "/brands/figma-full.png" },
         { field: "Video", name: "Frame.io", meta: "EST. 2014", logo: "/brands/frameio-full.png" },

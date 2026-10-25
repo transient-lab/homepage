@@ -145,13 +145,38 @@ function MorphWord({ words }: { words: string[] }) {
 }
 
 // Render an array of strings as lines separated by <br/>.
+// `{logo}` in a line renders the Transient Lab wordmark inline. The wordmark and the text right
+// after it (for example, the particle "은") stay on one line.
+function LineText({ line }: { line: string }) {
+  const at = line.indexOf("{logo}");
+  if (at < 0) return <>{line}</>;
+  const rest = line.slice(at + "{logo}".length);
+  const [attached, ...more] = rest.split(" ");
+  return (
+    <>
+      {line.slice(0, at)}
+      <span className="whitespace-nowrap">
+        <Image
+          src="/logo-word-h.svg"
+          alt="Transient Lab"
+          width={1328}
+          height={138}
+          className="mr-[0.12em] inline-block h-[0.72em] w-auto align-baseline"
+        />
+        {attached}
+      </span>
+      {more.length > 0 && ` ${more.join(" ")}`}
+    </>
+  );
+}
+
 function Lines({ lines }: { lines: string[] }) {
   return (
     <>
       {lines.map((line, i) => (
         <Fragment key={i}>
           {i > 0 && <br />}
-          {line}
+          <LineText line={line} />
         </Fragment>
       ))}
     </>
