@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import GrowthTracker from "../components/growth-tracker";
 
 export const metadata: Metadata = {
-  title: "Transient Lab | Make Change in Music Industry",
+  title: "Transient Lab | Make change in the music industry.",
   description:
     "Transient Lab은 인간의 창작과 협업을 지원하는 오디오 소프트웨어를 개발합니다.",
   keywords: ["Transient Lab", "MixLab", "음원 제작", "오디오 소프트웨어", "음악 협업"],
   metadataBase: new URL("https://www.transientlab.kr"),
   openGraph: {
-    title: "Transient Lab | Make Change in Music Industry",
+    title: "Transient Lab | Make change in the music industry.",
     description: "인간의 창작과 협업을 지원하는 오디오 소프트웨어를 개발합니다.",
     siteName: "Transient Lab",
     locale: "ko_KR",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Transient Lab | Make Change in Music Industry",
+    title: "Transient Lab | Make change in the music industry.",
     description: "인간의 창작과 협업을 지원하는 오디오 소프트웨어를 개발합니다.",
   },
   icons: {
@@ -42,7 +43,7 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased"><GrowthTracker />{children}</body>
     </html>
   );
 }

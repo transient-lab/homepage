@@ -71,24 +71,39 @@ body {
   color: var(--color-secondary);
 }
 
-/* Scroll-reveal: fade + rise the first time an element enters the viewport. */
-.reveal {
+/* Only armed after hydration. Without JS every section stays readable. */
+[data-reveal-pending] {
   opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.7s ease-out,
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.action-link {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.action-link > svg, .action-link > span[aria-hidden] {
+  transition: transform 180ms ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .action-link:hover { transform: translateY(-2px); }
+  .action-link:hover > svg, .action-link:hover > span[aria-hidden] { transform: translateX(3px); }
+}
+.action-link:active { transform: scale(0.98); }
+
+@keyframes contact-enter {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+dialog[open] { animation: contact-enter 180ms ease-out; }
+
+@media print {
+  [data-reveal-pending] { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  html { scroll-behavior: auto; }
+  [data-reveal-pending] {
     opacity: 1;
-    transform: none;
-    transition: none;
   }
+  .action-link, .action-link > svg, .action-link > span[aria-hidden], .morph-word { transition: none; }
+  .action-link:active { transform: none; }
+  dialog[open] { animation: none; }
 }

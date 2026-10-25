@@ -2,6 +2,9 @@
 
 import { useState, useEffect, useRef, Fragment, type ReactNode } from "react";
 import Image from "next/image";
+import BusinessServices from "../components/business-services";
+import Reveal from "../components/reveal";
+import { ContactButton, ContactModalProvider } from "../components/contact-modal";
 import { LanguageProvider, useLang, type Locale } from "./i18n";
 
 /* ───────────────────────── Data ───────────────────────── */
@@ -9,63 +12,15 @@ import { LanguageProvider, useLang, type Locale } from "./i18n";
 const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Products", href: "#products" },
-  { label: "Team", href: "#team" },
-  { label: "Notice", href: "/notice" },
+  { label: "Business", href: "#business" },
   { label: "Contact", href: "#contact" },
+  { label: "Notice", href: "/notice" },
 ];
 
 const MIXLAB_LINK = "https://mixlab.co.kr";
 const CONTACT_EMAIL = "contact@transientlab.kr";
 
 /* ───────────────────────── Helpers ────────────────────── */
-
-// Reveal children with a subtle fade + rise the first time they scroll into
-// view. `delay` staggers siblings within a section (ms).
-function Reveal({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // Already in view (e.g. above the fold): reveal right away so content is
-    // never stuck hidden if the tab is backgrounded and the observer throttled.
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      setShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={`reveal${shown ? " is-visible" : ""}${className ? " " + className : ""}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-    >
-      {children}
-    </div>
-  );
-}
 
 // Live flowing waveform lines along the bottom of the hero — the audio
 // identity, drawn in ink only. Falls back to a single static frame when the
@@ -302,12 +257,11 @@ function Navbar() {
             </a>
           ))}
           <LangToggle />
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center min-w-[8.5rem] text-sm bg-primary text-secondary px-4 py-2 rounded-full hover:bg-accent transition-colors"
+          <ContactButton
+            className="inline-flex items-center justify-center min-w-[8.5rem] text-sm bg-primary text-secondary px-4 py-2 rounded-full transition-colors"
           >
             {t.nav.cta}
-          </a>
+          </ContactButton>
         </div>
 
         {/* Mobile actions */}
@@ -333,13 +287,12 @@ function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a
-              href="#contact"
+            <ContactButton
               onClick={() => setOpen(false)}
-              className="text-sm bg-primary text-secondary px-4 py-2 rounded-full text-center hover:bg-accent transition-colors"
+              className="text-sm bg-primary text-secondary px-4 py-2 rounded-full text-center transition-colors"
             >
               {t.nav.cta}
-            </a>
+            </ContactButton>
           </div>
         </div>
       )}
@@ -374,9 +327,9 @@ function Hero() {
           priority
         />
         <h1 className="mt-6 text-[42px] sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.16] mb-6">
-          Make Change in
+          Make change in
           <br />
-          Music Industry
+          the music industry.
         </h1>
 
         <p className="text-lg md:text-xl text-muted font-medium max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -395,14 +348,14 @@ function Hero() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href="#products"
-            className="inline-flex items-center justify-center gap-2 bg-primary text-secondary px-8 py-4 rounded-full text-base font-bold hover:bg-orange transition-colors"
+            className="action-link inline-flex items-center justify-center gap-2 bg-primary text-secondary px-8 py-4 rounded-full text-base font-bold hover:bg-orange"
           >
             {t.hero.ctaPrimary}
             <ArrowRightIcon />
           </a>
           <a
             href="#about"
-            className="inline-flex items-center justify-center gap-2 border border-primary px-8 py-4 rounded-full text-base font-bold hover:border-orange hover:text-orange transition-colors"
+            className="action-link inline-flex items-center justify-center gap-2 border border-primary px-8 py-4 rounded-full text-base font-bold hover:border-orange hover:text-orange"
           >
             {t.hero.ctaSecondary}
           </a>
@@ -422,9 +375,6 @@ function Hero() {
 
 /* ───────────────────────── Vision ─────────────────────── */
 
-// Scroll-cinema section: pinned full-screen while ~1.2 extra viewports of
-// scroll drive the transition — the About section fades away as the vision
-// statement rises in. Falls back to a plain static section under reduced motion.
 function Vision() {
   const { t } = useLang();
   const wrapRef = useRef<HTMLElement>(null);
@@ -436,7 +386,6 @@ function Vision() {
       setCinema(false);
       return;
     }
-    const about = document.getElementById("about");
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -446,21 +395,11 @@ function Vision() {
         if (!wrap || !content) return;
         const vh = window.innerHeight;
         const r = wrap.getBoundingClientRect();
-
-        // progress through the pinned region (0 = wrapper hits top, 1 = release)
         const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
-        // vision content rises + fades in over the first 45% of the pin,
-        // starting slightly before the pin engages so it never pops.
         const pre = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.9)));
         const q = r.top <= 0 ? Math.max(pre, Math.min(1, 0.4 + (p / 0.45) * 0.6)) : pre * 0.4;
         content.style.opacity = String(q);
         content.style.transform = `translateY(${(1 - q) * 56}px)`;
-
-        // about melts away as the vision section approaches the top
-        if (about) {
-          const fade = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.85)));
-          about.style.opacity = String(1 - fade * 0.92);
-        }
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -470,21 +409,13 @@ function Vision() {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      if (about) about.style.opacity = "";
     };
   }, []);
 
   return (
-    <section
-      ref={wrapRef}
-      className={cinema ? "h-[220vh]" : "min-h-dvh flex items-center py-24"}
-    >
+    <section id="vision" ref={wrapRef} className={cinema ? "h-[220vh]" : "min-h-dvh flex items-center py-24"}>
       <div className={cinema ? "sticky top-0 h-dvh flex items-center overflow-hidden" : "w-full"}>
-        <div
-          ref={contentRef}
-          className="w-full max-w-6xl mx-auto px-6 text-center will-change-transform"
-          style={cinema ? { opacity: 0 } : undefined}
-        >
+        <div ref={contentRef} className="w-full max-w-6xl mx-auto px-6 text-center will-change-transform" style={cinema ? { opacity: 0 } : undefined}>
           <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-6">Our Vision</p>
           <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.3]">
             {t.vision.pre}
@@ -508,27 +439,27 @@ function About() {
     <section id="about" className="min-h-dvh flex items-center py-20 md:py-24 border-t border-border">
       <div className="w-full max-w-6xl mx-auto px-6">
         {/* Section header */}
-        <Reveal className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-3">About Us</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
+        <Reveal className="grid lg:grid-cols-[1.15fr_1fr] gap-6 lg:gap-16 mb-12 md:mb-16 items-end">
+          <div>
+          <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-4">About Us</p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-snug">
             <Lines lines={t.about.headline} />
           </h2>
+          </div>
           <p className="text-muted leading-relaxed">{t.about.body}</p>
         </Reveal>
 
         {/* Category precedents — every craft has its standard; music gets ours */}
-        <Reveal delay={120} className="mb-16">
-          {t.about.precedents.map((p, i) => (
+        <Reveal stagger className="mb-14 md:mb-20 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 border-y border-border py-8">
+          {t.about.precedents.map((p) => (
             <div
               key={p.field}
-              className={`flex items-center gap-6 sm:gap-10 border-t py-6 md:py-7 px-4 sm:px-6 transition-colors ${
-                i === 0 ? "border-t-primary" : "border-t-border"
-              } ${p.open ? "border-b border-b-primary" : ""} hover:bg-bg-alt`}
+              className="flex min-w-0 flex-col items-start gap-5"
             >
-              <span className="w-16 sm:w-24 shrink-0 text-xs font-semibold tracking-widest uppercase text-muted">
+              <span className="text-xs font-semibold text-muted">
                 {p.field}
               </span>
-              <span className="flex items-center">
+              <span className="flex h-9 items-center">
                 {p.logo && (
                   // referential use: each field's standard, shown by its own mark
                   <Image
@@ -536,20 +467,12 @@ function About() {
                     alt={p.name || "MixLab"}
                     width={292}
                     height={70}
-                    className={`w-auto ${
-                      p.open
-                        ? "h-8 sm:h-9 md:h-10 -ml-1 sm:-ml-1.5"
-                        : p.logo.includes("github")
-                          ? "h-7 sm:h-8 md:h-9 -ml-1 sm:-ml-1.5"
-                          : "h-7 sm:h-8 md:h-9"
-                    }`}
+                    className="w-auto max-w-full h-7 md:h-8 object-contain object-left"
                   />
                 )}
               </span>
               <span
-                className={`ml-auto text-[11px] font-semibold tracking-[.18em] text-right ${
-                  p.open ? "text-orange" : "text-muted/70"
-                }`}
+                className="text-xs font-medium tracking-wider text-muted"
               >
                 {p.meta}
               </span>
@@ -557,18 +480,25 @@ function About() {
           ))}
         </Reveal>
 
-        {/* Pillars */}
-        <Reveal delay={240} className="grid md:grid-cols-3 gap-6">
-          {t.about.pillars.map((pillar) => (
-            <div
-              key={pillar.num}
-              className="group p-6 bg-white rounded-2xl border border-border hover:border-primary transition-colors"
-            >
-              <span className="text-sm font-semibold text-muted">{pillar.num}</span>
-              <h3 className="text-xl font-semibold mt-3 mb-3">{pillar.title}</h3>
-              <p className="text-sm text-muted leading-relaxed">{pillar.description}</p>
+        {/* A shared creative direction, not three disconnected feature cards. */}
+        <Reveal className="grid lg:grid-cols-[1fr_1.12fr] gap-10 lg:gap-16 items-stretch">
+          <figure className="min-w-0">
+            <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-64 overflow-hidden rounded-sm">
+              <Image src="/business/mixlab-mixer.jpg" alt={t.about.imageAlt} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-center" />
             </div>
-          ))}
+          </figure>
+          <div id="principles" className="scroll-mt-24">
+            <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-7">Our Approach</p>
+            {t.about.pillars.map((pillar) => (
+              <article key={pillar.num} className="grid grid-cols-[2rem_1fr] gap-4 border-t border-border py-6 first-of-type:border-primary last:pb-0">
+                <span className="pt-1.5 text-xs tabular-nums text-muted">{pillar.num}</span>
+                <div>
+                  <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">{pillar.title}</h3>
+                  <p className="mt-3 max-w-md text-base text-muted leading-relaxed">{pillar.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </Reveal>
       </div>
     </section>
@@ -616,10 +546,17 @@ function Products() {
                 href={MIXLAB_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium bg-white text-black px-5 py-2.5 rounded-full hover:bg-white/90 transition-colors"
+                className="action-link inline-flex items-center gap-2 text-sm font-medium bg-white text-black px-5 py-2.5 rounded-full hover:bg-orange focus-visible:bg-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
               >
                 {t.products.cta}
                 <ArrowRightIcon />
+              </a>
+              <a
+                href="/api/downloads/mixlab"
+                className="mt-4 flex w-fit items-center gap-2 text-sm text-white/75 hover:text-orange focus-visible:text-orange underline underline-offset-4"
+              >
+                {t.products.brochure}
+                <span aria-hidden="true">↓</span>
               </a>
             </div>
 
@@ -632,7 +569,7 @@ function Products() {
                   <i className="w-2 h-2 rounded-full bg-white/20" />
                 </div>
                 <span className="mx-auto font-mono text-[10.5px] tracking-wider text-white/45">
-                  mixlab.co.kr — Base Case / Mix1
+                  mixlab.co.kr / Base Case / Mix1
                 </span>
                 <div className="flex" aria-hidden="true">
                   {[
@@ -651,10 +588,11 @@ function Products() {
                 </div>
               </div>
               <Image
-                src="/mixlab-ui.webp"
-                alt="MixLab 워크스페이스 — 멀티트랙, 프로 미터링, 구간 피드백"
-                width={2016}
-                height={1200}
+                src="/mixlab-workspace-current.png"
+                alt="MixLab 워크스페이스: 멀티트랙, 프로 미터링, 구간 피드백"
+                width={3840}
+                height={2280}
+                sizes="(min-width: 1024px) 680px, 100vw"
                 className="w-full h-auto block"
               />
             </div>
@@ -680,56 +618,62 @@ function Products() {
 function Team() {
   const { t } = useLang();
   return (
-    <section id="team" className="min-h-dvh flex items-center py-20 md:py-24 border-t border-border">
-      <div className="w-full max-w-6xl mx-auto px-6">
-        <Reveal className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-3">Team</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">{t.team.headline}</h2>
-          <p className="text-muted leading-relaxed">{t.team.intro}</p>
+    <div className="min-w-0">
+        <Reveal className="mb-5">
+          <h3 className="text-sm font-medium text-muted">{t.team.headline}</h3>
         </Reveal>
-
-        <Reveal delay={120} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Reveal stagger className="space-y-6">
           {t.team.members.map((member) => (
-            <div
+            <article
               key={member.name}
-              className="group p-6 bg-white rounded-2xl border border-border hover:border-primary transition-colors"
+              className="flex min-w-0 items-center gap-4"
             >
-              <div className="flex items-center gap-4 mb-5">
-                <div className="relative w-16 h-20 rounded-xl overflow-hidden bg-bg-alt shrink-0">
+                <div className="relative w-12 h-15 shrink-0 overflow-hidden bg-bg-alt rounded-sm">
                   <Image
                     src={member.photo}
                     alt={member.name}
                     fill
-                    sizes="64px"
-                    className="object-cover object-top grayscale"
+                    sizes={member.photo === "/team/jeong-2026.jpeg" ? "160px" : "48px"}
+                    className={member.photo === "/team/jeong-2026.jpeg" ? "object-cover" : "object-cover object-top grayscale"}
+                    style={member.photo === "/team/jeong-2026.jpeg" ? {
+                      objectPosition: "53% 65%",
+                      transform: "translateX(-3%) scale(1.7)",
+                      transformOrigin: "53% 65%",
+                    } : undefined}
                   />
                 </div>
                 <div>
-                  <h3 className="font-semibold leading-tight">{member.name}</h3>
-                  <p className="text-xs text-muted font-medium mt-1">{member.role}</p>
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <h4 className="text-base font-semibold">{member.name}</h4>
+                    <p className="text-xs text-muted">{member.role}</p>
+                  </div>
+                  <p className="mt-1.5 text-[13px] text-muted leading-relaxed">
+                    {member.credentials[0]}
+                  </p>
+                  <p className="mt-0.5 text-[13px] text-muted leading-relaxed">
+                    {member.credentials[member.role === "Tech Lead" ? 1 : 2]}
+                  </p>
                 </div>
-              </div>
-              <ul className="space-y-1.5">
-                {member.credentials.map((c) => (
-                  <li key={c} className="text-sm text-muted leading-snug">
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </article>
           ))}
         </Reveal>
+    </div>
+  );
+}
 
-        {/* Track record */}
-        <Reveal delay={240} className="mt-12 border-t border-primary pt-8">
-          <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-8">Track Record</p>
-          <div className="space-y-6">
+function TrackRecord() {
+  const { t } = useLang();
+  return (
+    <div aria-label="Track Record" className="min-w-0">
+        <Reveal className="space-y-5 text-left">
+          <h3 className="text-sm font-medium text-muted">Track Record</h3>
+          <div className="space-y-5">
             {t.team.trackRecord.map((row) => (
-              <div key={row.year} className="grid grid-cols-[4rem_1fr] gap-4 sm:gap-8">
-                <span className="text-sm font-semibold">{row.year}</span>
-                <ul className="space-y-1.5">
+              <div key={row.year} className="grid grid-cols-[3rem_minmax(0,1fr)] sm:grid-cols-[4rem_minmax(0,1fr)] gap-4 sm:gap-6">
+                <p className="text-sm font-medium text-muted tabular-nums leading-relaxed">{row.year}</p>
+                <ul className="space-y-1">
                   {row.items.map((item) => (
-                    <li key={item} className="text-sm text-muted leading-snug">
+                    <li key={item} className="text-sm text-muted leading-relaxed">
                       {item}
                     </li>
                   ))}
@@ -738,8 +682,7 @@ function Team() {
             ))}
           </div>
         </Reveal>
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -748,24 +691,18 @@ function Team() {
 function Contact() {
   const { t } = useLang();
   return (
-    <section id="contact" className="min-h-dvh flex items-center py-20 md:py-24 border-t border-border">
+    <section id="contact" className="scroll-mt-16 py-20 md:py-24 border-t border-border">
       <Reveal className="w-full max-w-6xl mx-auto px-6">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-2xl mx-auto text-center">
           <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-3">Contact</p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
             <Lines lines={t.contact.headline} />
           </h2>
           <p className="text-muted leading-relaxed mb-12">{t.contact.body}</p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-3 bg-primary text-secondary px-8 py-4 rounded-full text-sm font-medium hover:bg-accent transition-colors"
-            >
-              <MailIcon />
-              {CONTACT_EMAIL}
-            </a>
-          </div>
+          <ContactButton className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4">
+            {t.nav.cta}<span aria-hidden="true">↗</span>
+          </ContactButton>
 
           <div className="flex items-center justify-center gap-2 mt-8 text-sm text-muted">
             <MapPinIcon />
@@ -783,32 +720,30 @@ function Footer() {
   const { t } = useLang();
 
   return (
-    <footer className="border-t border-border py-12">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-8">
-          <div>
-            <span className="flex items-center gap-2">
+    <footer className="border-t border-border py-10 text-xs text-muted">
+      <div className="max-w-6xl mx-auto px-6 flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
+            <a href="#" aria-label="Transient Lab" className="flex w-fit items-center gap-2 transition-opacity hover:opacity-80">
               <Image src="/logo-icon.svg" alt="" width={28} height={28} className="h-7 w-7" />
               <Image src="/logo-word.svg" alt="Transient Lab" width={55} height={21} className="h-[21px] w-auto" />
-            </span>
-            <div className="mt-4 space-y-1 text-xs text-muted leading-relaxed">
-              <p>
-                {t.footer.company}
-                <span className="mx-2 opacity-40">|</span>
-                {t.footer.ceo}
-                <span className="mx-2 opacity-40">|</span>
-                {t.footer.bizNumber}
-              </p>
-              <p>{t.footer.address}</p>
-              <p>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary transition-colors">
-                  {CONTACT_EMAIL}
-                </a>
-              </p>
-            </div>
+            </a>
+            <p>&copy; {new Date().getFullYear()} Transient Lab. All rights reserved.</p>
           </div>
 
-          <div className="flex items-center gap-6 md:pt-1">
+          <div className="flex flex-col items-start gap-4 md:flex-row md:gap-16">
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 leading-relaxed">
+              <dt>{t.footer.labels.company}</dt><dd>{t.footer.company}</dd>
+              <dt>{t.footer.labels.ceo}</dt><dd>{t.footer.ceo}</dd>
+              <dt>{t.footer.labels.address}</dt><dd><address className="not-italic">{t.footer.address}</address></dd>
+              <dt>{t.footer.labels.bizNumber}</dt><dd>{t.footer.bizNumber}</dd>
+            </dl>
+            <dl className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 leading-relaxed">
+              <dt>{t.footer.labels.phone}</dt><dd><a href={`tel:${t.footer.phone}`} className="hover:text-primary transition-colors">{t.footer.phone}</a></dd>
+              <dt>{t.footer.labels.email}</dt><dd><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary transition-colors">{CONTACT_EMAIL}</a></dd>
+            </dl>
+          </div>
+
+          <nav aria-label="Footer" className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -818,12 +753,7 @@ function Footer() {
                 {link.label}
               </a>
             ))}
-          </div>
-        </div>
-
-        <p className="mt-10 pt-6 border-t border-border text-xs text-muted">
-          &copy; {new Date().getFullYear()} Transient Lab Inc. All rights reserved.
-        </p>
+          </nav>
       </div>
     </footer>
   );
@@ -834,16 +764,24 @@ function Footer() {
 export default function Home() {
   return (
     <LanguageProvider>
+      <ContactModalProvider>
       <Navbar />
       <main>
         <Hero />
         <About />
         <Vision />
         <Products />
-        <Team />
+        <BusinessServices />
+        <section id="team" className="scroll-mt-24 border-t border-border py-10 md:py-14">
+          <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-10 lg:gap-16">
+            <Team />
+            <TrackRecord />
+          </div>
+        </section>
         <Contact />
       </main>
       <Footer />
+      </ContactModalProvider>
     </LanguageProvider>
   );
 }

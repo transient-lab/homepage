@@ -3,7 +3,7 @@ import { BoardFooter, BoardHeader, BoardNav } from "@/components/board/chrome";
 import { BoardAdmin } from "@/components/board/admin";
 
 export const metadata = {
-  title: `관리 — ${BOARDS.notice.name} | Transient Lab`,
+  title: `관리: ${BOARDS.notice.name} | Transient Lab`,
   robots: { index: false, follow: false },
 };
 

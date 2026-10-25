@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "brochure:publish": "node scripts/publish-mixlab-brochure.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
