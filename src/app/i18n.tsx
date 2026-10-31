@@ -115,7 +115,7 @@ export const CONTENT: Record<Locale, Dict> = {
       headline: ["음원 제작의 검수와 결정을 한 곳에서."],
       sub: "DAW는 그대로. 메신저와 드라이브에 흩어져 있던 피드백과 버전, 승인 기록이\n한 워크스페이스에 모입니다.",
       badge: "베타 준비 중",
-      screenshotAlt: "최신 MixLab 데모 화면: 헤더 재생 컨트롤, Mix와 스냅샷, 트랙 버전과 구간 피드백 스레드",
+      screenshotAlt: "최신 MixLab 데모 화면: 트랙 파형과 주파수 응답, Mix와 스냅샷, 트랙 버전과 구간 피드백 스레드",
       tagline: "멀티트랙 협업 워크스페이스",
       description:
         "구간별 타임코드 피드백, 트랙과 믹스 버전 A/B 비교, 프로 미터링, 역할별 권한과 승인 기록",
@@ -247,7 +247,7 @@ export const CONTENT: Record<Locale, Dict> = {
       headline: ["Where music comes together."],
       sub: "Your DAW stays. Feedback, versions, and approval records scattered across messengers and drives\ncome together in one workspace.",
       badge: "Beta coming soon",
-      screenshotAlt: "Current MixLab demo: header playback controls, Mixes and snapshots, track versions, and time-range feedback threads",
+      screenshotAlt: "Current MixLab demo: track waveform and frequency response, Mixes and snapshots, track versions, and time-range feedback threads",
       tagline: "A multitrack collaboration workspace",
       description:
         "Timecoded section feedback, Track/Mix version A/B, Pro metering, Role-based permissions & approval records",
