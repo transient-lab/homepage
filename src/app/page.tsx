@@ -613,7 +613,7 @@ function Products() {
                 </div>
               </div>
               <Image
-                src="/mixlab-workspace-frequency-20261031.jpg"
+                src="/mixlab-workspace-demo-mix-20261031.jpg"
                 alt={t.products.screenshotAlt}
                 width={1232}
                 height={693}
