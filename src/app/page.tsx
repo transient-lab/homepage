@@ -594,7 +594,7 @@ function Products() {
                   <i className="w-2 h-2 rounded-full bg-white/20" />
                 </div>
                 <span className="mx-auto font-mono text-[10.5px] tracking-wider text-white/45">
-                  mixlab.co.kr / Base Case / Mix1
+                  mixlab.co.kr / Demo Project / Mix A
                 </span>
                 <div className="flex" aria-hidden="true">
                   {[
@@ -613,10 +613,10 @@ function Products() {
                 </div>
               </div>
               <Image
-                src="/mixlab-workspace-current.png"
-                alt="MixLab 워크스페이스: 멀티트랙, 프로 미터링, 구간 피드백"
-                width={3840}
-                height={2280}
+                src="/mixlab-workspace-20261031.jpg"
+                alt={t.products.screenshotAlt}
+                width={1232}
+                height={693}
                 sizes="(min-width: 1024px) 680px, 100vw"
                 className="w-full h-auto block"
               />
