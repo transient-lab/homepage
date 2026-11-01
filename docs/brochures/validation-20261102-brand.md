@@ -29,3 +29,7 @@ pages. The product-only document is unchanged.
 A follow-up aligns the page 3 central node with the SVG viewBox midpoint at
 x=550. Left and right connector groups are symmetric. The PDF was rendered again;
 footer clearance passed and page 3 was visually reviewed after the adjustment.
+
+The team page was subsequently removed at the user's request. The latest PDF has
+seven pages. All page numbers were updated, the seven-page render passed footer
+clearance, and the complete final contact sheet was visually reviewed.
