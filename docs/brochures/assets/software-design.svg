@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 186" role="img"><title>회사별 요구에 맞춰 화면과 프로그램을 설계하는 예시</title>
+<rect x="13" y="9" width="250" height="151" rx="7" fill="#202020" stroke="#555"/><path d="M13 35h250M61 35v125" stroke="#444"/>
+<circle cx="27" cy="22" r="3" fill="#777"/><circle cx="38" cy="22" r="3" fill="#555"/><circle cx="49" cy="22" r="3" fill="#555"/>
+<path d="M25 51h23M25 64h16M25 77h20" stroke="#888" stroke-width="3"/>
+<rect x="77" y="49" width="82" height="12" rx="2" fill="#777"/><path d="M77 76h167M77 98h167M77 120h104" stroke="#414141" stroke-width="7"/>
+<rect x="68" y="41" width="184" height="100" rx="3" fill="none" stroke="#f68d33" stroke-dasharray="4 4"/>
+<g fill="#f68d33"><rect x="65" y="38" width="6" height="6"/><rect x="249" y="38" width="6" height="6"/><rect x="65" y="138" width="6" height="6"/><rect x="249" y="138" width="6" height="6"/></g>
+<rect x="150" y="103" width="174" height="74" rx="5" fill="#151515" stroke="#888"/><path d="m168 123-8 7 8 7m15-14 8 7-8 7" stroke="#f68d33" stroke-width="2" fill="none"/><path d="M205 124h98M205 137h72M166 153h116" stroke="#666" stroke-width="3"/>
+</svg>

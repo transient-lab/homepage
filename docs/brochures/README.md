@@ -22,9 +22,13 @@ Use the approved two-line cover title. Show the three service offers on the cove
 MixLab adoption, custom software development, and AI workflow automation.
 
 The enterprise document has eight pages: service overview, MixLab workspace,
-custom-system example, integration diagram, AI input/output flows, delivery
+requirements-driven development diagram, integration example, AI input/output flows, delivery
 timeline, team, and contact. Use visuals that explain each subject. Avoid a
-repeated grid of text cards. Mark proposed systems as examples, not shipped
+repeated grid of text cards. Keep the original product brochure's black and orange
+surfaces, large type, and prominent product imagery. Place the icon and two-line
+wordmark at the top right of every enterprise page. Remove small category
+eyebrows. Custom development and AI describe services tailored to each company;
+use cases are examples, not fixed packages. Mark proposed systems as examples, not shipped
 products or completed client work.
 
 ## Evidence and assets
