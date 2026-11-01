@@ -34,7 +34,7 @@ export default function GrowthTracker(){
    if(!(target instanceof HTMLAnchorElement)||!context)return;
    const decorated=decorateMixlabLink(target.href,context,location.origin);
    if(decorated!==target.href){target.href=decorated;trackWebsite("mixlab_clicked");}
-   else if(new URL(target.href).pathname==="/api/downloads/mixlab")trackWebsite("brochure_requested");
+   else if(["/api/downloads/mixlab","/api/downloads/enterprise"].includes(new URL(target.href).pathname))trackWebsite("brochure_requested");
   }
   document.addEventListener("click",click,true);
   return ()=>document.removeEventListener("click",click,true);
