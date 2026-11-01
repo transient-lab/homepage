@@ -18,6 +18,10 @@ these downloads as Korean documents.
 3. Run `node scripts/render-brochures.mjs` from the repository root.
 4. Inspect every page of both PDFs before review.
 
+To render only the enterprise document, run
+`node scripts/render-brochures.mjs --enterprise`. This leaves the product PDF
+unchanged.
+
 If Playwright is provided by an external tool runtime, set `BROCHURE_NODE_MODULES`
 to its absolute `node_modules` directory. The renderer uses local fonts and assets.
 It checks asset loads and content near page footers. It does not publish files.

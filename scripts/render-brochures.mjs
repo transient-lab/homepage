@@ -9,7 +9,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(process.env.BROCHURE_NODE_MODULES
   ? path.join(process.env.BROCHURE_NODE_MODULES, "package.json") : import.meta.url);
 const { chromium } = require("playwright");
-const output = path.resolve(process.argv[2] || path.join(root, "public/downloads"));
+const args = process.argv.slice(2);
+const output = path.resolve(args.find(arg => !arg.startsWith("--")) || path.join(root, "public/downloads"));
+const documents = args.includes("--enterprise")
+  ? ["transientlab-enterprise-ko"] : ["mixlab-product-ko", "transientlab-enterprise-ko"];
 const types = { ".html": "text/html", ".css": "text/css", ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml" };
 const server = createServer(async (req, res) => {
   const target = path.resolve(root, "." + decodeURIComponent(new URL(req.url, "http://localhost").pathname));
@@ -22,7 +25,7 @@ let browser;
 try {
   await mkdir(output, { recursive: true });
   browser = await chromium.launch({ headless: true });
-  for (const name of ["mixlab-product-ko", "transientlab-enterprise-ko"]) {
+  for (const name of documents) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     const failures = [];
     page.on("response", response => { if (!response.ok()) failures.push(response.url()); });

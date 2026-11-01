@@ -1,367 +1,80 @@
 <!doctype html>
 <html lang="ko">
-<meta charset="utf-8">
-<title>ENTERPRISE SOLUTIONS</title>
-<style>@import url("assets/fonts/pretendardvariable-dynamic-subset.css");
-*{box-sizing:border-box}html,body{margin:0;background:#ddd;font-family:'Pretendard Variable',sans-serif;color:#191919;-webkit-print-color-adjust:exact;print-color-adjust:exact} @page{size:1280px 720px;margin:0}section{width:1280px;height:720px;background:#faf9f6;position:relative;padding:44px 64px 58px;overflow:hidden;break-after:page}section:last-child{break-after:auto}header{display:flex;align-items:center;justify-content:space-between;height:28px;margin-bottom:38px}header img{width:185px;height:25px;object-fit:contain;object-position:left}header span,.eyebrow{font-size:12px;letter-spacing:2px;font-weight:650;color:#717171}footer{position:absolute;bottom:27px;left:64px;right:64px;display:flex;justify-content:space-between;border-top:1px solid #ddd9d3;padding-top:13px;font-size:11px;color:#777}h1,h2,h3,p{margin:0}h1{font-size:52px;line-height:1.27;letter-spacing:-2px;font-weight:760}h2{font-size:36px;line-height:1.3;letter-spacing:-1.2px;margin-top:12px}h3{font-size:22px;line-height:1.4;letter-spacing:-.5px}a{color:inherit;text-decoration-color:#d96b17;text-underline-offset:4px}p{font-size:18px;line-height:1.65;word-break:keep-all}.lead{color:#626262;font-size:19px;margin-top:15px;line-height:1.65}.orange{color:#d96b17}.grid{display:grid;gap:22px;margin-top:30px}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.card{background:#efede8;border-radius:12px;padding:25px}.card p{font-size:17px;color:#5a5a5a;margin-top:12px}.num{display:block;color:#c65f14;font-weight:700;font-size:13px;letter-spacing:1.5px;margin-bottom:16px}.note{font-size:13px;color:#777;margin-top:18px;line-height:1.6}.split{display:grid;grid-template-columns: .85fr 1.3fr;gap:44px;align-items:center;margin-top:30px}.split h2{margin-top:8px}.shot{width:100%;height:365px;object-fit:contain;background:#111;border-radius:12px}.shot.white{background:#f0eee9}.bullets{list-style:none;padding:0;margin:24px 0 0}.bullets li{font-size:18px;line-height:1.55;margin:14px 0;padding-left:17px;position:relative;word-break:keep-all}.bullets li:before{content:"";width:5px;height:5px;background:#e9822b;position:absolute;left:0;top:12px}.dark{background:#111;color:#fff}.dark footer{border-color:#343434;color:#999}.dark header img{filter:invert(1)}.dark header span,.dark .eyebrow{color:#aaa}.dark .lead{color:#bbb}.dark .card{background:#222}.dark .card p{color:#bbb}.dark .orange{color:#f68d33}.cover{display:grid;grid-template-columns:1.05fr 1fr;gap:45px;align-items:center;height:450px}.cover .shot{height:340px}.cover h1{margin:20px 0}.cover .logo{height:47px;max-width:230px;object-fit:contain;object-position:left}.wide-shot{height:335px;width:100%;object-fit:contain;background:#111;border-radius:12px;margin-top:26px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}.steps .card{padding:23px 20px;min-height:235px}.steps h3{font-size:21px}.steps p{font-size:16px}.bar{margin-top:25px;background:#e8e4dd;padding:18px 24px;border-radius:9px;font-size:17px;line-height:1.6}.dark .bar{background:#242424}.mini{font-size:15px;color:#777}.contact{display:flex;gap:24px;margin-top:30px}.contact a{color:inherit;text-decoration:none;font-size:19px}.table{width:100%;border-collapse:collapse;margin-top:24px}.table th,.table td{text-align:left;padding:17px 18px;border-bottom:1px solid #d9d6cf;font-size:17px;line-height:1.5;vertical-align:top}.table th{font-size:13px;color:#777}.table td:first-child{font-weight:650;width:21%}.label{font-size:12px;color:#a44c0b;letter-spacing:.5px;margin-bottom:10px}.team img{width:70px;height:70px;object-fit:cover;border-radius:50%;margin-bottom:15px}.team .card{padding:22px}.team h3{font-size:23px}.team p{font-size:16px}.team .role{color:#ab5310;font-size:13px;margin-top:4px}.big{font-size:26px;line-height:1.6;margin-top:22px}.phone{display:flex;justify-content:center;height:375px}.phone img{height:100%;max-width:100%;object-fit:contain;border-radius:20px}.tagline{margin-top:24px;font-size:15px;color:#aaa}.product .eyebrow{color:#d96b17}header .brand{display:flex;align-items:center;gap:12px}header .brand .brand-icon{width:40px;height:40px}header .brand .brand-word{width:80px;height:31px}header .brand .icon-dark{display:none}.dark header .brand .icon-light{display:none}.dark header .brand .icon-dark{display:block;filter:none}header{height:40px;margin-bottom:26px}</style>
+<head><meta charset="utf-8"><title>트랜지언트랩 기업 서비스 소개</title><link rel="stylesheet" href="enterprise.css"></head>
 <body>
-<section class="dark">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="cover">
-<div>
-<div class="eyebrow">ENTERPRISE SOLUTIONS</div>
-<h1>음악 제작부터<br>기업 업무까지.<br>
-<span class="orange">현장을 위한 기술.</span>
-</h1>
-<p class="lead">MixLab 기업 도입부터 맞춤 소프트웨어 구축,<br>AI를 활용한 업무 자동화까지.</p>
-<p class="tagline">엔터테인먼트 기업을 위한 기술 협업 제안</p>
+<section class="dark cover">
+<header><span class="meta">기업 서비스 소개</span><span class="meta">ENTERPRISE / 2026.11</span></header>
+<h1>음원 제작부터 업무 자동화까지<br><span class="sub">엔터테인먼트 기업을 위한 기술</span></h1>
+<div class="offerings">
+ <article class="offering"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none" aria-hidden="true"><path d="M0 40H320" stroke="#484848"/><path d="M4 33v14" stroke="#aaa" stroke-width="3"/><path d="M11 29v22" stroke="#aaa" stroke-width="3"/><path d="M18 24v32" stroke="#aaa" stroke-width="3"/><path d="M25 22v36" stroke="#aaa" stroke-width="3"/><path d="M32 26v28" stroke="#aaa" stroke-width="3"/><path d="M39 31v18" stroke="#aaa" stroke-width="3"/><path d="M46 20v40" stroke="#aaa" stroke-width="3"/><path d="M53 12v56" stroke="#aaa" stroke-width="3"/><path d="M60 11v58" stroke="#aaa" stroke-width="3"/><path d="M67 19v42" stroke="#aaa" stroke-width="3"/><path d="M74 32v16" stroke="#aaa" stroke-width="3"/><path d="M81 22v36" stroke="#f68d33" stroke-width="3"/><path d="M88 14v52" stroke="#f68d33" stroke-width="3"/><path d="M95 14v52" stroke="#f68d33" stroke-width="3"/><path d="M102 21v38" stroke="#f68d33" stroke-width="3"/><path d="M109 30v20" stroke="#f68d33" stroke-width="3"/><path d="M116 30v20" stroke="#f68d33" stroke-width="3"/><path d="M123 28v24" stroke="#f68d33" stroke-width="3"/><path d="M130 30v20" stroke="#f68d33" stroke-width="3"/><path d="M137 33v14" stroke="#f68d33" stroke-width="3"/><path d="M144 32v16" stroke="#f68d33" stroke-width="3"/><path d="M151 33v14" stroke="#f68d33" stroke-width="3"/><path d="M158 26v28" stroke="#f68d33" stroke-width="3"/><path d="M165 19v42" stroke="#f68d33" stroke-width="3"/><path d="M172 17v46" stroke="#aaa" stroke-width="3"/><path d="M179 21v38" stroke="#aaa" stroke-width="3"/><path d="M186 32v16" stroke="#aaa" stroke-width="3"/><path d="M193 22v36" stroke="#aaa" stroke-width="3"/><path d="M200 12v56" stroke="#aaa" stroke-width="3"/><path d="M207 10v60" stroke="#aaa" stroke-width="3"/><path d="M214 16v48" stroke="#aaa" stroke-width="3"/><path d="M221 27v26" stroke="#aaa" stroke-width="3"/><path d="M228 27v26" stroke="#aaa" stroke-width="3"/><path d="M235 19v42" stroke="#aaa" stroke-width="3"/><path d="M242 18v44" stroke="#aaa" stroke-width="3"/><path d="M249 22v36" stroke="#aaa" stroke-width="3"/><path d="M256 29v22" stroke="#aaa" stroke-width="3"/><path d="M263 33v14" stroke="#aaa" stroke-width="3"/><path d="M270 32v16" stroke="#aaa" stroke-width="3"/><path d="M277 31v18" stroke="#aaa" stroke-width="3"/><path d="M284 28v24" stroke="#aaa" stroke-width="3"/><path d="M291 27v26" stroke="#aaa" stroke-width="3"/><path d="M298 32v16" stroke="#aaa" stroke-width="3"/><path d="M305 26v28" stroke="#aaa" stroke-width="3"/><path d="M312 17v46" stroke="#aaa" stroke-width="3"/></svg><h3>MixLab 도입</h3><p>음원 공유, 버전 비교, 피드백과 검수를 위한 협업 플랫폼</p></article>
+ <article class="offering"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none" aria-hidden="true"><path d="M46 40H125M195 40H274" stroke="#777" stroke-width="1.5"/><rect x="6" y="19" width="40" height="42" rx="5" stroke="#aaa"/><path d="M16 30h20M16 40h20M16 50h13" stroke="#aaa"/><rect x="125" y="7" width="70" height="66" rx="6" stroke="#f68d33" stroke-width="1.5"/><path d="M138 22h44M138 34h44M138 46h23M138 58h33" stroke="#aaa"/><rect x="274" y="19" width="40" height="42" rx="5" stroke="#aaa"/><path d="M284 32h20M284 43h20M284 53h13" stroke="#aaa"/></svg><h3>맞춤 시스템 개발</h3><p>제작 일정과 콘텐츠 자료 등 회사 업무에 맞는 소프트웨어 구축</p></article>
+ <article class="offering"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none" aria-hidden="true"><path d="M46 40H128M192 40H274" stroke="#777" stroke-width="1.5"/><path d="M9 12h25l12 12v44H9zM34 12v13h12M18 36h19M18 47h19M18 58h13" stroke="#aaa"/><circle cx="160" cy="40" r="32" stroke="#f68d33" stroke-width="1.5"/><path d="m160 21 6 13 13 6-13 6-6 13-6-13-13-6 13-6Z" stroke="#f68d33"/><path d="M274 12h25l12 12v44h-37zM299 12v13h12M283 36h19M283 47h19M283 58h13" stroke="#aaa"/></svg><h3>AI 업무 자동화</h3><p>자료 검색, 문서 확인, 보고서 작성 등 반복 업무 지원</p></article>
 </div>
-<img class="shot" src="../../public/business/mixlab-songcamp.jpg" alt="음악 제작 현장">
-</div>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>01 / 11</span>
-</footer>
-</section>
+<footer><div class="brand"><img class="icon" src="assets/transientlab-icon-white.svg" alt=""><img class="word" src="../../public/logo-word.svg" alt="Transient Lab"></div><span>01 / 08</span></footer></section>
 <section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">BUSINESS CONTEXT</div>
-<h2>제작과 운영을 연결하는<br>업무 시스템.</h2>
-<div class="grid three">
-<article class="card">
-<span class="num">01</span>
-<h3>제작과 검수</h3>
-<p>여러 제작자가 주고받는 수정본과 피드백, 검수 기록을 정리하고 싶을 때.</p>
-</article>
-<article class="card">
-<span class="num">02</span>
-<h3>부서와 시스템</h3>
-<p>제작, A&R과 운영 조직이 같은 정보를 반복 입력하고 확인할 때.</p>
-</article>
-<article class="card">
-<span class="num">03</span>
-<h3>반복 업무</h3>
-<p>자료 취합, 문서 확인과 보고에 담당자의 시간이 계속 쓰일 때.</p>
-</article>
-</div>
-<div class="bar">현재 업무에 적합한 제품 도입, 시스템 연동 또는 별도 구축 방식을 제안합니다.</div>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>02 / 11</span>
-</footer>
-</section>
+<header><div class="brand"><img class="icon" src="../../public/logo-icon.svg" alt=""><img class="word" src="../../public/logo-word.svg" alt="Transient Lab"></div><span class="meta">ENTERPRISE / 2026.11</span></header>
+<div class="eyebrow">01 / MIXLAB 도입</div><h2>음원과 피드백이 모이는 제작 협업 공간.</h2>
+<p class="lead">직접 개발한 MixLab으로 제작팀과 외부 작업자의 협업을 지원합니다.</p>
+<div class="product-layout"><div>
+<img class="product-screen" src="../../public/mixlab-workspace-five-track-20261031.jpg" alt="MixLab 프로젝트의 트랙, 버전, 미터링과 피드백 화면">
+<div class="product-flow"><span>수정본 업로드</span><span class="arrow">→</span><span>버전 비교</span><span class="arrow">→</span><span>구간 피드백</span><span class="arrow">→</span><span>검수 결과 기록</span></div>
+</div><div class="role-list">
+<article><h3>프로듀서 / 엔지니어</h3><p>기존 DAW의 출력 음원을 프로젝트에서 공유합니다.</p></article>
+<article><h3>A&amp;R / 디렉터 / 아티스트</h3><p>별도 DAW 없이 음원을 듣고 구간에 의견을 남깁니다.</p></article>
+<article><h3>도입 지원</h3><p>팀의 프로젝트 운영 방식과 계정 구성을 함께 정합니다.</p></article>
+</div></div>
+<footer><span>Transient Lab | contact@transientlab.kr</span><span>02 / 08</span></footer></section>
 <section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">ENGAGEMENT OPTIONS</div>
-<h2>우리 회사에 맞는 기술 도입 방식.</h2>
-<table class="table">
-<thead>
-<tr>
-<th>협업 방식</th>
-<th>목적</th>
-<th>범위</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>MixLab 기업 도입</td>
-<td>음원 제작 협업 환경 마련</td>
-<td>프로젝트 운영 방식, 계정 구성과 초기 사용 안내</td>
-</tr>
-<tr>
-<td>시스템 연동</td>
-<td>기존 업무 도구와 정보 연결</td>
-<td>연동 가능성 검토 후 알림, 데이터와 업무 흐름 설계</td>
-</tr>
-<tr>
-<td>맞춤 시스템 구축 / SI</td>
-<td>회사 고유 업무의 시스템화</td>
-<td>업무 분석, 설계, 개발과 운영 환경 구축</td>
-</tr>
-<tr>
-<td>AI 업무 전환 / AX</td>
-<td>반복 업무와 판단 보조 개선</td>
-<td>대상 업무 선정, 데이터 검토, 검증과 단계적 적용</td>
-</tr>
-</tbody>
-</table>
-<p class="note">시스템 연동, SI와 AX는 협의 가능한 개발 범위입니다. MixLab 기본 구독에 포함된 기능이 아닙니다.</p>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>03 / 11</span>
-</footer>
-</section>
+<header><div class="brand"><img class="icon" src="../../public/logo-icon.svg" alt=""><img class="word" src="../../public/logo-word.svg" alt="Transient Lab"></div><span class="meta">ENTERPRISE / 2026.11</span></header>
+<div class="eyebrow">02 / 맞춤 시스템 개발</div><h2>회사 업무에 맞는 관리 시스템.</h2>
+<p class="lead">담당자별로 흩어진 일정과 자료를 업무 흐름에 맞춰 정리합니다.</p>
+<div class="system-layout">
+<div class="participants"><div class="participant"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="12" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M5 37c0-11 5-16 15-16s15 5 15 16" stroke="currentColor" stroke-width="1.4"/></svg><div><strong>제작팀</strong><small>제작 현황과 자료 등록</small></div></div><div class="participant"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="12" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M5 37c0-11 5-16 15-16s15 5 15 16" stroke="currentColor" stroke-width="1.4"/></svg><div><strong>A&R</strong><small>일정과 검토 현황 확인</small></div></div><div class="participant"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="12" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M5 37c0-11 5-16 15-16s15 5 15 16" stroke="currentColor" stroke-width="1.4"/></svg><div><strong>운영 담당자</strong><small>발매 준비 상태 확인</small></div></div></div>
+<svg xmlns="http://www.w3.org/2000/svg" class="system-links" viewBox="0 0 52 250" fill="none" aria-hidden="true"><path d="M0 28H20V222H0M20 125H50" stroke="#b9b2a7" stroke-width="1.5"/><path d="m43 119 7 6-7 6" stroke="#cf722c" stroke-width="1.5"/></svg>
+<div class="workboard"><div class="workboard-head"><strong>제작 / 발매 관리</strong><small>업무 화면 설계 예시</small></div><div class="workboard-nav"><b>프로젝트</b><span>발매 일정</span><span>콘텐츠 자료</span><span>검토 기록</span></div>
+<table><thead><tr><th>프로젝트</th><th>담당</th><th>현재 단계</th><th>자료 준비</th><th>발매 일정</th></tr></thead><tbody>
+<tr><td>Single A</td><td>제작 1팀</td><td>수정본 검토</td><td><span class="progress"><i style="width:75%"></i></span>6 / 8</td><td>12.04</td></tr>
+<tr><td>EP B</td><td>제작 2팀</td><td>최종 확인</td><td><span class="progress"><i style="width:100%"></i></span>8 / 8</td><td>12.11</td></tr>
+<tr><td>OST C</td><td>외부 제작팀</td><td>가이드 확인</td><td><span class="progress"><i style="width:25%"></i></span>2 / 8</td><td>12.18</td></tr>
+</tbody></table></div></div>
+<div class="system-results"><p><span>일정</span>제작 단계와 발매 준비 현황</p><p><span>자료</span>음원과 이미지, 메타데이터</p><p><span>역할</span>담당자별 업무와 확인 항목</p></div>
+<p class="note">별도 개발 제안 예시입니다. 회사의 업무 절차와 데이터에 맞춰 범위를 정합니다.</p>
+<footer><span>Transient Lab | contact@transientlab.kr</span><span>03 / 08</span></footer></section>
 <section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">PRODUCT FOUNDATION</div>
-<h2>직접 만든 제품으로 제작 협업을 이해합니다.</h2>
-<div class="split">
-<div>
-<img src="../../public/brands/mixlab.svg" style="width:180px;height:45px;object-fit:contain;object-position:left" alt="MixLab">
-<ul class="bullets">
-<li>멀티트랙 청취와 트랙 버전 비교</li>
-<li>음원 구간에 연결된 피드백과 대화</li>
-<li>검수 요청과 검토 결과 기록</li>
-<li>공유 링크와 역할별 접근 관리</li>
-</ul>
-<p class="note">MixLab은 제작 협업 제품입니다. 전사 업무 시스템 구축은 별도로 설계합니다.</p>
-</div>
-<img class="shot" src="../../public/mixlab-workspace-five-track-20261031.jpg" alt="MixLab 실제 제품 화면">
-</div>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>04 / 11</span>
-</footer>
-</section>
+<header><div class="brand"><img class="icon" src="../../public/logo-icon.svg" alt=""><img class="word" src="../../public/logo-word.svg" alt="Transient Lab"></div><span class="meta">ENTERPRISE / 2026.11</span></header>
+<div class="eyebrow">02 / 기존 시스템 연동</div><h2>기존 도구와 업무 시스템 연동.</h2>
+<p class="lead">기존 시스템을 활용할 수 있는 연동 범위부터 검토합니다.</p>
+<div class="integration"><svg viewBox="0 0 1160 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="기존 저장소와 업무 데이터를 맞춤 연동 모듈을 통해 알림과 관리 화면으로 연결하는 구성 예시">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10" fill="#bd641e"/></marker></defs>
+<g fill="none" stroke="#d1cbc1" stroke-width="1.5"><path d="M265 65H352V140H443M265 215H352V140"/><path d="M717 140H808V65H896M808 140V215H896"/></g>
+<g fill="none" stroke="#bd641e" stroke-width="1.5" marker-end="url(#arrow)"><path d="M400 140H443"/><path d="M852 65H896"/><path d="M852 215H896"/></g>
+<g fill="#fff" stroke="#ddd7ce"><rect x="0" y="14" width="265" height="102" rx="8"/><rect x="0" y="164" width="265" height="102" rx="8"/><rect x="896" y="14" width="264" height="102" rx="8"/><rect x="896" y="164" width="264" height="102" rx="8"/></g>
+<rect x="443" y="66" width="274" height="148" rx="10" fill="#191919"/>
+<g font-family="Pretendard Variable, sans-serif"><g fill="#222" font-size="22" font-weight="650"><text x="24" y="53">기존 저장소</text><text x="24" y="203">업무 데이터</text><text x="920" y="53">메신저 알림</text><text x="920" y="203">관리 화면</text></g>
+<g fill="#777" font-size="16"><text x="24" y="83">음원 / 이미지 / 제작 자료</text><text x="24" y="233">프로젝트 / 일정 / 담당자</text><text x="920" y="83">변경 사항과 확인 요청</text><text x="920" y="233">최신 정보와 진행 현황</text></g>
+<text x="580" y="126" text-anchor="middle" fill="#f68d33" font-size="13" letter-spacing="2">INTEGRATION</text><text x="580" y="160" text-anchor="middle" fill="#fff" font-size="25" font-weight="650">맞춤 연동 모듈</text><text x="580" y="187" text-anchor="middle" fill="#aaa" font-size="14">데이터 연결과 업무 규칙</text></g></svg></div><div class="before-after"><p><strong>현재 업무</strong>변경 내용을 수동으로 복사하고 전달</p><p><strong>연동 목표</strong>업무 규칙에 따른 정보 반영과 알림</p></div><p class="note">연동 구성 예시입니다. 기존 도구의 API와 접근 권한을 확인한 뒤 구현 가능 범위를 정합니다.</p>
+<footer><span>Transient Lab | contact@transientlab.kr</span><span>04 / 08</span></footer></section>
 <section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">ADOPTION EXAMPLE</div>
-<h2>한 프로젝트에서 시작하는 MixLab 도입.</h2>
-<p class="lead">실제 업무에 맞는지 확인한 뒤 팀과 조직으로 확대합니다.</p>
-<div class="steps">
-<div class="card">
-<span class="num">01</span>
-<h3>업무 확인</h3>
-<p>현재 수정본 공유 방식과 참여자, 검수 절차를 확인합니다.</p>
-</div>
-<div class="card">
-<span class="num">02</span>
-<h3>초기 세팅</h3>
-<p>테스트할 프로젝트와 담당자를 정하고 사용 환경을 준비합니다.</p>
-</div>
-<div class="card">
-<span class="num">03</span>
-<h3>실제 작업 적용</h3>
-<p>다음 수정본부터 공유와 피드백, 검수에 활용합니다.</p>
-</div>
-<div class="card">
-<span class="num">04</span>
-<h3>효과 확인</h3>
-<p>담당자 의견과 합의한 기준으로 도입 범위를 판단합니다.</p>
-</div>
-</div>
-<div class="bar">확인할 변화: 버전 재확인, 의견 취합, 검수 결과 정리에 드는 시간과 반복 작업.</div>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>05 / 11</span>
-</footer>
-</section>
+<header><div class="brand"><img class="icon" src="../../public/logo-icon.svg" alt=""><img class="word" src="../../public/logo-word.svg" alt="Transient Lab"></div><span class="meta">ENTERPRISE / 2026.11</span></header>
+<div class="eyebrow">03 / AI 업무 자동화</div><h2>자료 검색과 문서 처리 자동화.</h2>
+<p class="lead">자동화할 작업과 담당자의 확인 단계를 함께 설계합니다.</p>
+<div class="pipeline"><div class="pipeline-head"><span>입력 자료</span><span></span><span>자동화할 작업</span><span></span><span>담당자가 받는 결과</span><span></span></div><div class="pipeline-row"><div class="source"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M5 2h20l9 9v31H5zM25 2v10h9M12 21h15M12 28h15M12 35h11" stroke="currentColor" stroke-width="1.4"/></svg><div><h3>사내 자료</h3><p>매뉴얼 / 업무 문서</p></div></div><span class="arrow">→</span><div><h3>권한에 맞춘 검색</h3><p>질문과 관련된 자료 탐색</p></div><span class="arrow">→</span><div class="result"><h3>근거 문서가 연결된 답변</h3></div><span class="human">담당자 확인</span></div><div class="pipeline-row"><div class="source"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M5 2h20l9 9v31H5zM25 2v10h9M12 21h15M12 28h15M12 35h11" stroke="currentColor" stroke-width="1.4"/></svg><div><h3>실적 자료</h3><p>표 / 파일 / 채널 데이터</p></div></div><span class="arrow">→</span><div><h3>집계와 초안 작성</h3><p>합의한 보고 형식 적용</p></div><span class="arrow">→</span><div class="result"><h3>보고서 초안</h3></div><span class="human">담당자 검토</span></div><div class="pipeline-row"><div class="source"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M5 2h20l9 9v31H5zM25 2v10h9M12 21h15M12 28h15M12 35h11" stroke="currentColor" stroke-width="1.4"/></svg><div><h3>계약 / 정산 자료</h3><p>허용된 문서와 증빙</p></div></div><span class="arrow">→</span><div><h3>항목 추출과 대조</h3><p>정해진 확인 항목 적용</p></div><span class="arrow">→</span><div class="result"><h3>누락 / 불일치 검토 목록</h3></div><span class="human">담당자 판단</span></div></div><p class="ai-note">데이터 사용 범위와 외부 전송 조건, 오류 처리와 최종 확인 절차를 사전에 정합니다.</p><p class="note">별도 개발 제안 예시입니다. 자동 계약 판단이나 자동 지급은 기본 범위에 포함되지 않습니다.</p>
+<footer><span>Transient Lab | contact@transientlab.kr</span><span>05 / 08</span></footer></section>
 <section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">CUSTOM DEVELOPMENT / SI</div>
-<h2>회사 고유의 업무 흐름을 시스템으로 만듭니다.</h2>
-<div class="grid three">
-<article class="card">
-<span class="num">01</span>
-<h3>제작과 발매 진행 관리</h3>
-<p>프로젝트 일정, 담당자, 자료와 승인 상태를 연결하는 운영 화면.</p>
-</article>
-<article class="card">
-<span class="num">02</span>
-<h3>콘텐츠 자산 관리</h3>
-<p>음원, 스템, 이미지와 메타데이터를 찾고 재사용하는 관리 환경.</p>
-</article>
-<article class="card">
-<span class="num">03</span>
-<h3>기존 업무 도구 연동</h3>
-<p>사내 메신저, 저장소와 업무 시스템 사이의 중복 입력과 전달을 줄이는 연결.</p>
-</article>
-</div>
-<p class="note">위 항목은 제안 예시입니다. 실제 기능은 기존 시스템의 API, 데이터 구조와 접근 권한을 확인한 뒤 정합니다.</p>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>06 / 11</span>
-</footer>
-</section>
+<header><div class="brand"><img class="icon" src="../../public/logo-icon.svg" alt=""><img class="word" src="../../public/logo-word.svg" alt="Transient Lab"></div><span class="meta">ENTERPRISE / 2026.11</span></header>
+<div class="eyebrow">PROJECT DELIVERY</div><h2>도입과 개발의 진행 절차.</h2>
+<p class="lead">현재 업무 확인부터 실사용 검수와 인수인계까지.</p>
+<div class="timeline"><article class="milestone"><span class="dot">01</span><h3>업무 확인</h3><p>현재 도구와 반복 작업 파악<br>담당자 인터뷰와 자료 확인</p><div class="deliverable"><small>주요 산출물</small><p>업무 흐름 / 우선 과제</p></div></article><article class="milestone"><span class="dot">02</span><h3>범위 합의</h3><p>개발 항목과 연동 범위 결정<br>완료 기준과 일정 확인</p><div class="deliverable"><small>주요 산출물</small><p>요구사항 / 범위 / 견적</p></div></article><article class="milestone"><span class="dot">03</span><h3>개발과 검증</h3><p>핵심 기능부터 단계별 구현<br>합의한 기준으로 동작 확인</p><div class="deliverable"><small>주요 산출물</small><p>시스템 / 검증 결과</p></div></article><article class="milestone"><span class="dot">04</span><h3>도입과 운영</h3><p>실사용 검수와 담당자 교육<br>운영 책임과 지원 범위 확인</p><div class="deliverable"><small>주요 산출물</small><p>사용 안내 / 인수인계</p></div></article></div><div class="agreement">제품 구독, 별도 개발, 외부 서비스 사용료와 유지보수 비용은 구분해 제안합니다.</div><p class="note">데이터 접근 조건, 결과물의 권리와 변경 요청 절차는 계약 범위에 포함해 협의합니다.</p>
+<footer><span>Transient Lab | contact@transientlab.kr</span><span>06 / 08</span></footer></section>
+<section class="dark ">
+<header><div class="brand"><img class="icon" src="assets/transientlab-icon-white.svg" alt=""><img class="word" src="../../public/logo-word.svg" alt="Transient Lab"></div><span class="meta">ENTERPRISE / 2026.11</span></header>
+<div class="eyebrow">TRANSIENT LAB</div><h2>음악과 소프트웨어를 함께 이해하는 팀.</h2>
+<div class="people"><article><div class="person"><img src="../../public/team/lee.png" alt="이서진"><div><h3>이서진</h3><p class="position">CEO</p></div></div><p class="person-detail">KAIST 산업및시스템공학<br>전산 복수전공<br>풀스택 제품과 AI 개발</p></article><article><div class="person"><img src="../../public/team/hong.png" alt="홍우진"><div><h3>홍우진</h3><p class="position">부대표 / PRODUCT</p></div></div><p class="person-detail">KAIST 전기및전자공학<br>레코드팩토리<br>뮤직 프로덕션 과정</p></article><article><div class="person"><img src="../../public/team/jeong-2026.jpeg" alt="정홍주"><div><h3>정홍주</h3><p class="position">TECH</p></div></div><p class="person-detail">KAIST 전기및전자공학 박사과정<br>공간음향과 AI 오디오 연구</p></article></div><div class="team-proof"><div><h3>직접 개발한 음원 제작 협업 제품</h3><p>MixLab의 개발과 운영 경험을 기반으로 기술을 제안합니다.</p></div><div><h3>음악 제작과 오디오 기술에 대한 이해</h3><p>창작자의 작업 방식과 업무 시스템을 함께 검토합니다.</p></div></div>
+<footer><span>Transient Lab | contact@transientlab.kr</span><span>07 / 08</span></footer></section>
 <section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">AI TRANSFORMATION / AX</div>
-<h2>반복 업무의 자동화.<br>최종 판단은 담당자에게.</h2>
-<div class="grid three">
-<article class="card">
-<span class="num">01</span>
-<h3>자료 취합과 보고 보조</h3>
-<p>허용된 자료의 요약과 보고서 초안을 생성합니다. 원문 확인을 지원합니다.</p>
-</article>
-<article class="card">
-<span class="num">02</span>
-<h3>사내 자료 검색</h3>
-<p>접근 권한에 맞는 업무 자료 검색과 근거 문서 확인을 지원합니다.</p>
-</article>
-<article class="card">
-<span class="num">03</span>
-<h3>문서 확인 보조</h3>
-<p>계약이나 정산 자료의 항목을 추출하고 누락, 불일치 검토를 보조합니다.</p>
-</article>
-</div>
-<div class="bar">데이터 사용 범위와 보안 조건, 오류 처리와 담당자의 최종 확인 절차를 함께 설계합니다.</div>
-<p class="note">별도 개발 제안 예시입니다. 자동 계약 판단이나 자동 지급은 기본 범위에 포함되지 않습니다.</p>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>07 / 11</span>
-</footer>
-</section>
-<section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">DELIVERY PROCESS</div>
-<h2>구축의 기준이 되는 목표와 요구사항.</h2>
-<table class="table">
-<thead>
-<tr>
-<th>단계</th>
-<th>함께 확인할 내용</th>
-<th>주요 산출물 예시</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>01 업무 진단</td>
-<td>문제, 사용자, 기존 도구와 현재 비용</td>
-<td>업무 흐름과 우선 과제</td>
-</tr>
-<tr>
-<td>02 범위와 설계</td>
-<td>기능, 연동, 데이터와 검수 기준</td>
-<td>요구사항, 범위와 견적</td>
-</tr>
-<tr>
-<td>03 검증과 구축</td>
-<td>핵심 기능 검증 후 단계별 개발</td>
-<td>시제품 또는 구축 시스템, 검증 결과</td>
-</tr>
-<tr>
-<td>04 도입과 운영</td>
-<td>실사용 검수, 교육과 운영 책임</td>
-<td>인수인계 자료, 운영 및 지원 계획</td>
-</tr>
-</tbody>
-</table>
-<p class="note">진단, 검증과 구축의 일정 및 비용은 범위에 따라 별도로 협의합니다.</p>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>08 / 11</span>
-</footer>
-</section>
-<section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">PROJECT AGREEMENT</div>
-<h2>기술뿐 아니라 운영 조건까지 명확하게.</h2>
-<div class="grid two">
-<div class="card">
-<h3>범위와 비용</h3>
-<p>제품 구독, 맞춤 개발, 외부 서비스 사용료와 유지보수 비용을 구분합니다.</p>
-</div>
-<div class="card">
-<h3>데이터와 권한</h3>
-<p>자료 반입 범위, 접근 권한, 외부 전송과 보관 조건을 사전에 합의합니다.</p>
-</div>
-<div class="card">
-<h3>검수와 책임</h3>
-<p>완료 기준, 오류 대응, 사람의 확인 단계와 운영 담당자를 정합니다.</p>
-</div>
-<div class="card">
-<h3>결과물과 인수인계</h3>
-<p>소스코드와 산출물의 권리, 인수인계 범위와 변경 요청 절차를 계약으로 정합니다.</p>
-</div>
-</div>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>09 / 11</span>
-</footer>
-</section>
-<section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">PEOPLE</div>
-<h2>음악과 소프트웨어를 함께 이해하는 팀.</h2>
-<div class="grid three team">
-<div class="card">
-<img src="../../public/team/lee.png" alt="이서진">
-<h3>이서진</h3>
-<p class="role">CEO</p>
-<p>KAIST 산업및시스템공학, 전산 복수전공<br>풀스택 제품과 AI 개발</p>
-</div>
-<div class="card">
-<img src="../../public/team/hong.png" alt="홍우진">
-<h3>홍우진</h3>
-<p class="role">부대표 / PRODUCT</p>
-<p>KAIST 전기및전자공학<br>레코드팩토리 뮤직 프로덕션 과정</p>
-</div>
-<div class="card">
-<img src="../../public/team/jeong-2026.jpeg" alt="정홍주">
-<h3>정홍주</h3>
-<p class="role">TECH</p>
-<p>KAIST 전기및전자공학 박사과정<br>공간음향과 AI 오디오 연구</p>
-</div>
-</div>
-<p class="note">팀 소개는 트랜지언트랩 홈페이지의 공개 이력을 바탕으로 작성했습니다.</p>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>10 / 11</span>
-</footer>
-</section>
-<section class="">
-<header>
-<div class="brand"><img class="brand-icon icon-light" src="../../public/logo-icon.svg" alt=""><img class="brand-icon icon-dark" src="assets/transientlab-icon-white.svg" alt=""><img class="brand-word" src="../../public/logo-word.svg" alt="Transient Lab"></div>
-<span>ENTERPRISE SOLUTIONS / 2026.11</span>
-</header>
-<div class="eyebrow">NEXT CONVERSATION</div>
-<h2>가장 먼저 개선할 업무는<br>무엇인가요?</h2>
-<div class="big">현재 업무 한 가지를 함께 살펴보는 것으로 시작합니다.</div>
-<div class="grid three">
-<article class="card">
-<span class="num">01</span>
-<h3>업무와 담당자</h3>
-<p>어떤 업무에서 누가 불편을 겪고 있는지 알려주세요.</p>
-</article>
-<article class="card">
-<span class="num">02</span>
-<h3>현재 도구와 자료</h3>
-<p>사용 중인 시스템과 공유 가능한 자료 예시를 확인합니다.</p>
-</article>
-<article class="card">
-<span class="num">03</span>
-<h3>희망 결과와 시점</h3>
-<p>개선 목표, 의사결정 절차와 도입 희망 시점을 정리합니다.</p>
-</article>
-</div>
-<div class="contact">
-<a href="mailto:contact@transientlab.kr">contact@transientlab.kr</a>
-<a href="https://www.transientlab.kr/#business">www.transientlab.kr ↗</a>
-</div>
-<footer>
-<span>Transient Lab | contact@transientlab.kr</span>
-<span>11 / 11</span>
-</footer>
-</section>
-</body>
-</html>
+<header><div class="brand"><img class="icon" src="../../public/logo-icon.svg" alt=""><img class="word" src="../../public/logo-word.svg" alt="Transient Lab"></div><span class="meta">ENTERPRISE / 2026.11</span></header>
+<div class="eyebrow">CONTACT</div><h2>기업 도입과 개발 상담.</h2>
+<p class="lead">개선이 필요한 업무와 담당자를 알려주세요.</p>
+<div class="closing"><div><ul class="consult-list"><li>MixLab 도입<span>계정 구성 / 프로젝트 운영</span></li><li>맞춤 시스템 개발<span>업무 시스템 / 기존 도구 연동</span></li><li>AI 업무 자동화<span>자료 검색 / 문서 / 보고</span></li></ul></div><div class="meeting-note"><h3>첫 미팅에서 확인할 내용</h3><p><b>현재 업무</b>누가 어떤 일을 반복하고 있나요?</p><p><b>사용 중인 도구</b>자료는 어디에 저장되어 있나요?</p><p><b>개선 목표</b>어떤 변화가 가장 필요한가요?</p></div></div><div class="contact-line"><a class="email" href="mailto:contact@transientlab.kr">contact@transientlab.kr</a><a class="web" href="https://www.transientlab.kr/#business">www.transientlab.kr ↗</a></div><p class="note">진단과 검증, 구축의 일정과 비용은 범위에 따라 협의합니다.</p>
+<footer><span>Transient Lab | contact@transientlab.kr</span><span>08 / 08</span></footer></section>
+</body></html>

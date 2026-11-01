@@ -16,6 +16,17 @@ object from its predicate or join two marketing claims with a comma. Keep headin
 direct. Use the icon with the two-line Transient Lab wordmark in both brochures.
 Preserve the orange icon accent on dark covers.
 
+## Enterprise document structure
+
+Use the approved two-line cover title. Show the three service offers on the cover:
+MixLab adoption, custom software development, and AI workflow automation.
+
+The enterprise document has eight pages: service overview, MixLab workspace,
+custom-system example, integration diagram, AI input/output flows, delivery
+timeline, team, and contact. Use visuals that explain each subject. Avoid a
+repeated grid of text cards. Mark proposed systems as examples, not shipped
+products or completed client work.
+
 ## Evidence and assets
 
 - The product screenshot is the homepage's five-stem demo image. See
