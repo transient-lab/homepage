@@ -9,6 +9,13 @@ Do not add unverified client logos, delivery results, savings, certifications,
 security guarantees, pricing, or service levels. Agree custom scope and acceptance
 criteria before presenting a binding proposal.
 
+## Product copy
+
+Use one main point per sentence. Avoid comma-led slogan patterns that split an
+object from its predicate or join two marketing claims with a comma. Keep headings
+direct. Use the icon with the two-line Transient Lab wordmark in both brochures.
+Preserve the orange icon accent on dark covers.
+
 ## Evidence and assets
 
 - The product screenshot is the homepage's five-stem demo image. See
