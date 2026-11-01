@@ -25,3 +25,7 @@ pages. The product-only document is unchanged.
 | Application tests and build | NOT_RUN | This revision changes only document sources and assets. |
 | Production deployment | NOT_RUN | No production action was requested. |
 | Blob publication | NOT_RUN | No release was uploaded. |
+
+A follow-up aligns the page 3 central node with the SVG viewBox midpoint at
+x=550. Left and right connector groups are symmetric. The PDF was rendered again;
+footer clearance passed and page 3 was visually reviewed after the adjustment.
