@@ -95,3 +95,40 @@ a { color: inherit; text-decoration: none; }
 .contact-side ul { list-style: none; margin: 27px 0 36px; padding: 0; }
 .contact-side li { font-size: 23px; padding: 14px 0; border-bottom: 1px solid #1116; font-weight: 600; }
 .contact-side p { font-size: 17px; }
+
+/* Connect each service to a concrete workflow outcome. */
+.problem-body { display: grid; grid-template-columns: 490px 1fr; gap: 66px; margin-top: 28px; }
+.chat-example { background: #212123; padding: 0 24px 22px; border-radius: 8px; }
+.chat-heading { border-bottom: 1px solid #414143; margin-bottom: 17px; padding: 17px 0; font-size: 19px; font-weight: 650; }
+.chat-heading span { float: right; color: #aaa; font-size: 14px; font-weight: 400; }
+.chat-message { display: flex; align-items: flex-start; flex-direction: column; margin-top: 14px; }
+.speaker { color: #b7b7b7; font-size: 14px; margin-bottom: 7px; }
+.chat-message p { background: #f3f2ef; color: #171719; padding: 12px 17px; border-radius: 0 8px 8px 8px; font-size: 20px; line-height: 1.4; }
+.chat-message.reply { align-items: flex-end; }
+.chat-message.reply p { background: #ff771b; border-radius: 8px 0 8px 8px; }
+.problem-cost article { padding: 5px 0 18px; margin-bottom: 18px; border-bottom: 1px solid #333; }
+.problem-cost h3 { font-size: 25px; }
+.problem-cost article p { font-size: 18px; color: #b8b8ba; margin-top: 5px; }
+.problem-takeaway { font-size: 20px; line-height: 1.5; color: #aaa; }
+.problem-takeaway strong { font-size: 24px; color: #ff771b; font-weight: 650; }
+.product-copy { top: 125px; }
+.product-copy h2 { font-size: 38px; }
+.product-copy .intro { margin-top: 19px; font-size: 18px; }
+.product-copy ul.product-benefits { list-style: none; padding: 0; margin: 20px 0 0; }
+.product-benefits li { margin-bottom: 17px; line-height: 1.5; }
+.product-benefits strong { display: block; font-size: 18px; }
+.product-benefits span { display: block; font-size: 16px; }
+.custom-diagram { margin-top: 22px; }
+.custom-diagram svg { height: 220px; }
+.custom-outcomes { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin-top: 10px; padding-top: 18px; border-top: 1px solid #333; }
+.custom-outcomes h3 { font-size: 21px; color: #ff771b; }
+.custom-outcomes p { font-size: 18px; margin-top: 5px; }
+.custom-page .note { margin-top: 17px; }
+.integration-page .side-title { width: 304px; }
+.integration-page .side-title h2 { font-size: 35px; }
+.integration-page .side-detail { margin-top: 44px; }
+.ai-row { grid-template-columns: 180px 45px 280px 45px 1fr; min-height: 83px; font-size: 21px; }
+.ai-row > strong { font-size: 22px; }
+.ai-result strong { font-size: 23px; }
+.ai-result p { font-size: 16px; color: #aaa; margin-top: 4px; }
+.ai-tail { margin-top: 16px; }
