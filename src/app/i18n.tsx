@@ -42,7 +42,6 @@ type Dict = {
   products: {
     headline: string[];
     sub: string;
-    badge: string;
     tagline: string;
     description: string;
     feats: { title: string; desc: string }[];
@@ -114,7 +113,6 @@ export const CONTENT: Record<Locale, Dict> = {
     products: {
       headline: ["음원 제작의 검수와 결정을 한 곳에서."],
       sub: "DAW는 그대로. 메신저와 드라이브에 흩어져 있던 피드백과 버전, 승인 기록이\n한 워크스페이스에 모입니다.",
-      badge: "베타 준비 중",
       screenshotAlt: "최신 MixLab 데모 화면: 트랙 파형과 주파수 응답, Mix와 스냅샷, 트랙 버전과 구간 피드백 스레드",
       tagline: "멀티트랙 협업 워크스페이스",
       description:
@@ -246,7 +244,6 @@ export const CONTENT: Record<Locale, Dict> = {
     products: {
       headline: ["Where music comes together."],
       sub: "Your DAW stays. Feedback, versions, and approval records scattered across messengers and drives\ncome together in one workspace.",
-      badge: "Beta coming soon",
       screenshotAlt: "Current MixLab demo: track waveform and frequency response, Mixes and snapshots, track versions, and time-range feedback threads",
       tagline: "A multitrack collaboration workspace",
       description:

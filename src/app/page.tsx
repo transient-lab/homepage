@@ -549,10 +549,6 @@ function Products() {
 
         {/* MixLab — copy on the left, live product on the right, in one dark card */}
         <Reveal delay={120} className="relative px-8 md:px-10 pt-6 md:pt-7 pb-8 md:pb-10 rounded-2xl bg-bg-dark text-white">
-          <span className="inline-block text-xs font-medium px-3 py-1 rounded-full mb-6 bg-white/10 text-white/70">
-            {t.products.badge}
-          </span>
-
           <div className="grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-12 items-center">
             <div>
               <h3 className="mb-3">
