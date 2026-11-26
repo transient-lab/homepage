@@ -7,7 +7,14 @@ const prefix = "brochures/mixlab-ko/releases/";
 export async function GET(request: Request) {
   try {
     let url = new URL("/downloads/mixlab-product-ko.pdf", request.url).toString();
-    if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const driveFileId = process.env.MIXLAB_BROCHURE_DRIVE_FILE_ID?.trim();
+    if (driveFileId) {
+      if (!/^[A-Za-z0-9_-]{10,}$/.test(driveFileId)) throw new Error("Invalid brochure file ID");
+      const download = new URL("https://drive.google.com/uc");
+      download.searchParams.set("export", "download");
+      download.searchParams.set("id", driveFileId);
+      url = download.toString();
+    } else if (process.env.BLOB_READ_WRITE_TOKEN) {
       let cursor: string | undefined;
       let latest: { pathname: string; url: string } | undefined;
       do {
@@ -19,8 +26,11 @@ export async function GET(request: Request) {
       } while (cursor);
       if (latest) url = latest.url;
     }
-    const pdf = await fetch(url, { cache: "no-store" });
-    if (!pdf.ok) throw new Error("Brochure unavailable");
+    const pdf = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+    if (!pdf.ok || pdf.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/pdf") {
+      await pdf.body?.cancel();
+      throw new Error("Brochure unavailable");
+    }
     return new Response(pdf.body, {
       headers: {
         "Content-Type": "application/pdf",
