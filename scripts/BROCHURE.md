@@ -1,15 +1,49 @@
-# MixLab 제품소개서 발행
+# Publish the MixLab brochure
 
-홈페이지의 고정 다운로드 주소: `/api/downloads/mixlab`
+The public download endpoint is `/api/downloads/mixlab`. Keep this address when
+you change storage providers. The endpoint preserves download tracking and
+returns the attachment as `MixLab-Product-Brochure-KO.pdf`.
 
-검토가 끝난 PDF만 발행한다. HTML 저장이나 초안 렌더링은 공개 자료를 바꾸지 않는다.
+Publish only a reviewed PDF. Draft rendering does not publish a document.
 
-1. MixLab의 `output/pdf/MixLab_제품소개서_한글_업데이트.pdf`를 최종 확인한다.
-2. 이 홈페이지 폴더에서 `npm run brochure:publish -- --dry-run`으로 PDF를 확인한다.
-3. 공개 승인 후 `npm run brochure:publish`를 실행한다. 다른 파일은 명령 뒤에 절대 경로를 전달한다.
+## Google Drive source
 
-홈페이지 운영 환경과 발행 프로세스는 같은 Blob 저장소의 `BLOB_READ_WRITE_TOKEN`을 사용해야 한다. 비밀값은 환경변수로만 설정한다. 발행 명령은 `.env.local`도 읽는다.
+1. Upload the approved PDF to the company Drive folder.
+2. Set that file's general access to **Anyone with the link**, with Viewer access.
+3. Confirm that viewers can download the file.
+4. Verify the file in a browser that is not signed in to Google.
+5. Set `MIXLAB_BROCHURE_DRIVE_FILE_ID` to the raw file ID in the website environment.
+6. Deploy the reviewed website change after the user authorizes deployment.
+7. Verify the public download endpoint without Google authentication.
 
-발행할 때마다 새 파일을 저장한다. 다운로드 API는 가장 최근 발행본을 조회하므로 홈페이지 재배포가 필요 없다. 브라우저가 오래된 다운로드 응답을 재사용하지 않도록 캐시를 금지한다. 이전 발행본은 지우지 않는다.
+The environment variable selects one file. Replace that file's contents to keep
+its ID, or update the variable when publishing a different file. Do not expose
+the company folder or other documents. Workspace policy can prevent public sharing.
 
-첫 Blob 발행 전에는 `public/downloads/mixlab-product-ko.pdf`를 사용한다. Blob 조회 오류가 나면 오래된 자료를 최신본처럼 제공하지 않고 503으로 응답한다.
+When the Drive variable is set, Drive is the only source. The endpoint returns
+503 for failed requests, timeouts, and non-PDF responses, including Google login
+or confirmation pages. It does not present an older Blob version as the latest
+brochure. Drive can impose download limits. Verify anonymous downloads before
+switching production traffic.
+
+## Existing Blob source
+
+Leave `MIXLAB_BROCHURE_DRIVE_FILE_ID` unset to keep the existing Blob behavior.
+
+1. Confirm the final PDF at the explicit input path `<approved-brochure.pdf>`.
+2. Run `npm run brochure:publish -- --dry-run <approved-brochure.pdf>`.
+3. Obtain approval to publish the file.
+4. Run `npm run brochure:publish -- <approved-brochure.pdf>`.
+
+The website and publisher must use the same `BLOB_READ_WRITE_TOKEN`. Store the
+token only in environment variables. The publisher also reads `.env.local`.
+Each release creates a new file. The API selects the latest release without a
+website deployment. Previous releases remain stored. Before the first release,
+the API uses `public/downloads/mixlab-product-ko.pdf`. A Blob lookup failure
+returns 503. Download responses disable caching.
+
+## Validation
+
+Run `node --test tests/brochure-download.test.mjs` for source selection and error
+handling. Run the TypeScript check before review. Local tests do not confirm
+Drive sharing, provider download acceptance, or production deployment.
