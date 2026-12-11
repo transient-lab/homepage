@@ -18,7 +18,7 @@ export default async function NoticePostPage({
     <>
       <BoardNav />
       <main className="min-h-dvh pt-32">
-        <article className="max-w-4xl mx-auto px-6">
+        <article className="max-w-6xl mx-auto px-6">
           <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-3">
             {BOARDS.notice.nameEn}
           </p>
@@ -27,8 +27,9 @@ export default async function NoticePostPage({
           </h1>
           <p className="mt-4 text-sm text-muted">{formatDate(post.createdAt)}</p>
 
-          <div className="mt-10 pt-10 border-t border-primary text-[17px] leading-[1.85] whitespace-pre-wrap">
-            {post.content}
+          {/* Keep body text at a readable line length; the page frame matches the home page. */}
+          <div className="mt-10 pt-10 border-t border-primary">
+            <div className="max-w-3xl text-[17px] leading-[1.85] whitespace-pre-wrap">{post.content}</div>
           </div>
 
           <div className="mt-16 pt-6 border-t border-border">

@@ -22,7 +22,7 @@ export default async function CareersPostPage({
     <>
       <BoardNav />
       <main className="min-h-dvh pt-32">
-        <article className="max-w-4xl mx-auto px-6">
+        <article className="max-w-6xl mx-auto px-6">
           <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-3">
             {BOARDS.careers.nameEn}
           </p>
@@ -43,19 +43,22 @@ export default async function CareersPostPage({
             </div>
           </dl>
 
-          <div className="mt-10 pt-10 border-t border-primary text-[17px] leading-[1.85] whitespace-pre-wrap">
-            {post.content}
+          {/* Keep body text at a readable line length; the page frame matches the home page. */}
+          <div className="mt-10 pt-10 border-t border-primary">
+            <div className="max-w-3xl text-[17px] leading-[1.85] whitespace-pre-wrap">{post.content}</div>
           </div>
 
           <section id="apply" className="mt-16 pt-10 border-t border-primary">
-            <h2 className="text-2xl font-bold tracking-tight mb-8">지원하기</h2>
-            {open ? (
-              <CareerApplyForm postId={post.id} />
-            ) : (
-              <div className="rounded-xl bg-bg-alt p-10 text-center text-muted">
-                마감된 공고입니다.
-              </div>
-            )}
+            <div className="max-w-3xl">
+              <h2 className="text-2xl font-bold tracking-tight mb-8">지원하기</h2>
+              {open ? (
+                <CareerApplyForm postId={post.id} />
+              ) : (
+                <div className="rounded-xl bg-bg-alt p-10 text-center text-muted">
+                  마감된 공고입니다.
+                </div>
+              )}
+            </div>
           </section>
 
           <div className="mt-16 pt-6 border-t border-border">
