@@ -22,48 +22,51 @@ export default async function CareersPostPage({
     <>
       <BoardNav />
       <main className="min-h-dvh pt-32">
-        <article className="max-w-4xl mx-auto px-6">
-          <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-3">
-            {BOARDS.careers.nameEn}
-          </p>
-          <div className="flex items-center gap-3 mb-4">
-            <CareerStatusBadge open={open} />
-            {post.meta?.role && <span className="text-sm font-semibold text-muted">{post.meta.role}</span>}
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-snug">{post.title}</h1>
-
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-            <div className="flex gap-2">
-              <dt className="text-muted">마감일</dt>
-              <dd className="font-medium">{deadlineLabel(post.meta)}</dd>
+        <div className="max-w-6xl mx-auto px-6">
+          {/* Reading column centered in the home-page frame. */}
+          <article className="max-w-3xl mx-auto">
+            <p className="text-xs font-semibold tracking-widest text-muted uppercase mb-3">
+              {BOARDS.careers.nameEn}
+            </p>
+            <div className="flex items-center gap-3 mb-4">
+              <CareerStatusBadge open={open} />
+              {post.meta?.role && <span className="text-sm font-semibold text-muted">{post.meta.role}</span>}
             </div>
-            <div className="flex gap-2">
-              <dt className="text-muted">게시일</dt>
-              <dd className="font-medium">{formatDate(post.createdAt)}</dd>
-            </div>
-          </dl>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-snug">{post.title}</h1>
 
-          <div className="mt-10 pt-10 border-t border-primary text-[17px] leading-[1.85] whitespace-pre-wrap">
-            {post.content}
-          </div>
-
-          <section id="apply" className="mt-16 pt-10 border-t border-primary">
-            <h2 className="text-2xl font-bold tracking-tight mb-8">지원하기</h2>
-            {open ? (
-              <CareerApplyForm postId={post.id} />
-            ) : (
-              <div className="rounded-xl bg-bg-alt p-10 text-center text-muted">
-                마감된 공고입니다.
+            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+              <div className="flex gap-2">
+                <dt className="text-muted">마감일</dt>
+                <dd className="font-medium">{deadlineLabel(post.meta)}</dd>
               </div>
-            )}
-          </section>
+              <div className="flex gap-2">
+                <dt className="text-muted">게시일</dt>
+                <dd className="font-medium">{formatDate(post.createdAt)}</dd>
+              </div>
+            </dl>
 
-          <div className="mt-16 pt-6 border-t border-border">
-            <Link href="/careers" className="text-sm font-medium hover:text-orange transition-colors">
-              ← 목록으로
-            </Link>
-          </div>
-        </article>
+            <div className="mt-10 pt-10 border-t border-primary text-[17px] leading-[1.85] whitespace-pre-wrap">
+              {post.content}
+            </div>
+
+            <section id="apply" className="mt-16 pt-10 border-t border-primary">
+              <h2 className="text-2xl font-bold tracking-tight mb-8">지원하기</h2>
+              {open ? (
+                <CareerApplyForm postId={post.id} />
+              ) : (
+                <div className="rounded-xl bg-bg-alt p-10 text-center text-muted">
+                  마감된 공고입니다.
+                </div>
+              )}
+            </section>
+
+            <div className="mt-16 pt-6 border-t border-border">
+              <Link href="/careers" className="text-sm font-medium hover:text-orange transition-colors">
+                ← 목록으로
+              </Link>
+            </div>
+          </article>
+        </div>
       </main>
       <BoardFooter />
     </>

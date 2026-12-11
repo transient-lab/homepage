@@ -15,7 +15,7 @@ export default async function NoticePage() {
     <>
       <BoardNav />
       <main className="min-h-dvh pt-32">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           <BoardHeader label={BOARDS.notice.nameEn} title={BOARDS.notice.name} />
 
           {posts.length === 0 ? (

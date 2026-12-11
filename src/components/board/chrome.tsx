@@ -9,7 +9,7 @@ import Link from "next/link";
 export function BoardNav() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-border">
-      <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
           <Image src="/logo-icon.svg" alt="" width={32} height={32} className="h-8 w-8" />
           <Image src="/logo-word.svg" alt="Transient Lab" width={63} height={24} className="h-6 w-auto" />
@@ -25,7 +25,7 @@ export function BoardNav() {
 export function BoardFooter() {
   return (
     <footer className="border-t border-border py-10 mt-24">
-      <div className="max-w-4xl mx-auto px-6 flex justify-between text-xs text-muted">
+      <div className="max-w-6xl mx-auto px-6 flex justify-between text-xs text-muted">
         <span>© 2026 Transient Lab Inc. All rights reserved.</span>
         <span className="tracking-widest uppercase">Make Change in Music Industry</span>
       </div>

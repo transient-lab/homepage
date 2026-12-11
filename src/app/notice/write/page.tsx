@@ -12,7 +12,7 @@ export default function NoticeAdminPage() {
     <>
       <BoardNav />
       <main className="min-h-dvh pt-32">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           <BoardHeader label={BOARDS.notice.nameEn} title="공지사항 관리" />
           <BoardAdmin board="notice" boardName={BOARDS.notice.name} />
         </div>

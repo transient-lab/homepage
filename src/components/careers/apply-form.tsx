@@ -109,14 +109,14 @@ export function CareerApplyForm({ postId }: { postId: string }) {
             name="message"
             required
             minLength={10}
-            maxLength={4000}
+            maxLength={500}
             rows={8}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             aria-describedby="apply-message-hint"
           />
           <p id="apply-message-hint" className="mt-2 text-xs text-muted">
-            10자 이상 ({message.trim().length}/4,000)
+            10자 이상 ({message.trim().length}/500)
           </p>
         </div>
         <div hidden aria-hidden="true">
