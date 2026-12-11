@@ -21,7 +21,7 @@ export default async function CareersPage() {
     <>
       <BoardNav />
       <main className="min-h-dvh pt-32">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           <BoardHeader label={BOARDS.careers.nameEn} title={BOARDS.careers.name} />
 
           {posts.length === 0 ? (
