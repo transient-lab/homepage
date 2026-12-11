@@ -2,6 +2,7 @@ import { list, put } from "@vercel/blob";
 import { createHash, timingSafeEqual } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
+import type { CareerMeta } from "@/lib/careers";
 
 /**
  * Minimal reusable board storage.
@@ -19,10 +20,13 @@ export type Post = {
   title: string;
   content: string;
   createdAt: string; // ISO
+  /** Only set on the careers board. */
+  meta?: CareerMeta;
 };
 
 export const BOARDS = {
   notice: { name: "공지사항", nameEn: "Notice" },
+  careers: { name: "채용공고", nameEn: "Careers" },
 } as const;
 
 export type BoardSlug = keyof typeof BOARDS;
@@ -79,17 +83,31 @@ export async function getPost(board: BoardSlug, id: string): Promise<Post | null
 
 export async function createPost(
   board: BoardSlug,
-  data: { title: string; content: string },
+  data: { title: string; content: string; meta?: CareerMeta },
 ): Promise<Post> {
   const post: Post = {
     id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
     title: data.title.trim(),
     content: data.content.trim(),
     createdAt: new Date().toISOString(),
+    ...(data.meta ? { meta: data.meta } : {}),
   };
   const posts = await readAll(board);
   await writeAll(board, [post, ...posts]);
   return post;
+}
+
+export async function updatePostMeta(
+  board: BoardSlug,
+  id: string,
+  meta: CareerMeta,
+): Promise<Post | null> {
+  const posts = await readAll(board);
+  const index = posts.findIndex((p) => p.id === id);
+  if (index < 0) return null;
+  posts[index] = { ...posts[index], meta };
+  await writeAll(board, posts);
+  return posts[index];
 }
 
 export async function deletePost(board: BoardSlug, id: string): Promise<boolean> {
