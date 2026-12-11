@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { label: "Business", href: "#business" },
   { label: "Contact", href: "#contact" },
   { label: "Notice", href: "/notice" },
+  { label: "Careers", href: "/careers" },
 ];
 
 const MIXLAB_LINK = "https://mixlab.co.kr";
