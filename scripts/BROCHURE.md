@@ -1,15 +1,60 @@
-# MixLab 제품소개서 발행
+# Brochure publication
 
-홈페이지의 고정 다운로드 주소: `/api/downloads/mixlab`
+The homepage provides two independent documents.
 
-검토가 끝난 PDF만 발행한다. HTML 저장이나 초안 렌더링은 공개 자료를 바꾸지 않는다.
+| Audience | Download endpoint | Editable source | Checked-in PDF |
+| --- | --- | --- | --- |
+| MixLab users | `/api/downloads/mixlab` | `docs/brochures/mixlab-product-ko.html` | `public/downloads/mixlab-product-ko.pdf` |
+| Enterprise buyers | `/api/downloads/enterprise` | `docs/brochures/transientlab-enterprise-ko.html` | `public/downloads/transientlab-enterprise-ko.pdf` |
 
-1. MixLab의 `output/pdf/MixLab_제품소개서_한글_업데이트.pdf`를 최종 확인한다.
-2. 이 홈페이지 폴더에서 `npm run brochure:publish -- --dry-run`으로 PDF를 확인한다.
-3. 공개 승인 후 `npm run brochure:publish`를 실행한다. 다른 파일은 명령 뒤에 절대 경로를 전달한다.
+The Products section links to the MixLab document. The Business section links to
+the enterprise document. Both files use Korean copy. The English website labels
+these downloads as Korean documents.
 
-홈페이지 운영 환경과 발행 프로세스는 같은 Blob 저장소의 `BLOB_READ_WRITE_TOKEN`을 사용해야 한다. 비밀값은 환경변수로만 설정한다. 발행 명령은 `.env.local`도 읽는다.
+## Edit and render
 
-발행할 때마다 새 파일을 저장한다. 다운로드 API는 가장 최근 발행본을 조회하므로 홈페이지 재배포가 필요 없다. 브라우저가 오래된 다운로드 응답을 재사용하지 않도록 캐시를 금지한다. 이전 발행본은 지우지 않는다.
+1. Edit the relevant HTML source.
+2. Make Playwright available to Node, with its Chromium browser installed.
+3. Run `node scripts/render-brochures.mjs` from the repository root.
+4. Inspect every page of both PDFs before review.
 
-첫 Blob 발행 전에는 `public/downloads/mixlab-product-ko.pdf`를 사용한다. Blob 조회 오류가 나면 오래된 자료를 최신본처럼 제공하지 않고 503으로 응답한다.
+To render only the enterprise document, run
+`node scripts/render-brochures.mjs --enterprise`. This leaves the product PDF
+unchanged.
+
+If Playwright is provided by an external tool runtime, set `BROCHURE_NODE_MODULES`
+to its absolute `node_modules` directory. The renderer uses local fonts and assets.
+It checks asset loads and content near page footers. It does not publish files.
+An optional positional output directory keeps draft renders outside `public/`.
+
+## Publish
+
+Only publish approved PDFs. Rendering HTML or saving a draft does not update the
+live Blob documents. Deploying changes to the checked-in fallback does change the
+file served when the configured release folder is empty.
+
+1. Run `node scripts/publish-mixlab-brochure.mjs --dry-run` for the product PDF.
+2. Run `node scripts/publish-mixlab-brochure.mjs --enterprise --dry-run` for the enterprise PDF.
+3. Obtain approval to publish the reviewed documents.
+4. Run the same command for each approved document without `--dry-run`.
+
+An optional positional path selects another reviewed PDF. The publisher and
+runtime use `src/lib/brochures.json` as their shared configuration. The homepage
+and publisher must use the same Blob store through `BLOB_READ_WRITE_TOKEN`.
+Keep the token in environment variables. The publisher also reads `.env.local`.
+
+Each publication creates an immutable release. The download endpoint selects the
+latest PDF in that document's prefix. It disables response caching. Previous
+releases remain in Blob storage. A Blob lookup error or failed PDF fetch returns
+503 instead of silently serving a stale fallback.
+
+### Product document cutover
+
+The product-only document uses `brochures/mixlab-product-ko/releases/`.
+The former mixed product/enterprise document used `brochures/mixlab-ko/releases/`.
+The new route does not select those historical releases. This prevents an old
+mixed document from overriding the new product-only fallback after deployment.
+No historical Blob object is deleted. Deploy the new route and fallback together.
+
+The enterprise prefix is `brochures/transientlab-enterprise-ko/releases/`.
+Deploy its endpoint and checked-in PDF together before sharing the new URL.

@@ -1,0 +1,12 @@
+{
+  "mixlab": {
+    "prefix": "brochures/mixlab-product-ko/releases/",
+    "fallback": "/downloads/mixlab-product-ko.pdf",
+    "filename": "MixLab-Product-Brochure-KO.pdf"
+  },
+  "enterprise": {
+    "prefix": "brochures/transientlab-enterprise-ko/releases/",
+    "fallback": "/downloads/transientlab-enterprise-ko.pdf",
+    "filename": "TransientLab-Enterprise-Solutions-KO.pdf"
+  }
+}

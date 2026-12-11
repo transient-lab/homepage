@@ -19,6 +19,7 @@ const copy = {
     ],
     closing: "개발 및 도입 상담",
     closingBody: "구상 중인 서비스나 개선이 필요한 업무를 알려주세요.",
+    brochure: "기업용 소개서 다운로드",
     cta: "도입 문의", subject: "엔터테인먼트 기술 협업 문의",
     imageAlt: "스튜디오에서 함께 음원을 작업하는 음악 제작자들",
     detailAlt: "MixLab 랜딩페이지에서 사용한 유리 외벽의 오피스 빌딩",
@@ -35,6 +36,7 @@ const copy = {
     ],
     closing: "Development & implementation",
     closingBody: "Tell us about your planned service or a workflow you need to improve.",
+    brochure: "Enterprise brochure (Korean)",
     cta: "Work with us", subject: "Entertainment technology partnership",
     imageAlt: "Music creators working together in a recording studio",
     detailAlt: "Glass-fronted office building featured on the MixLab landing page",
@@ -73,7 +75,10 @@ export default function BusinessServices() {
 
         <Reveal className="mt-12 md:mt-14 pt-7 border-t border-border flex flex-col sm:flex-row justify-between sm:items-center gap-5">
           <div><h3 className="text-lg font-semibold">{t.closing}</h3><p className="text-sm text-muted mt-2">{t.closingBody}</p></div>
-          <ContactButton className="shrink-0 self-start sm:self-auto inline-flex items-center gap-5 rounded-full bg-primary text-white px-6 py-3.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{t.cta}<span aria-hidden="true">↗</span></ContactButton>
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <a href="/api/downloads/enterprise" className="inline-flex items-center gap-2 rounded-full bg-bg-alt px-5 py-3.5 text-sm font-semibold hover:bg-border focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{t.brochure}<span aria-hidden="true">↓</span></a>
+            <ContactButton className="shrink-0 self-start sm:self-auto inline-flex items-center gap-5 rounded-full bg-primary text-white px-6 py-3.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{t.cta}<span aria-hidden="true">↗</span></ContactButton>
+          </div>
         </Reveal>
       </div>
     </section>

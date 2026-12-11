@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 186" role="img"><title>자료와 업무 규칙, 담당자 확인을 연결한 자동화 구성 예시</title>
+<path d="M56 44h49v47h35M56 140h49V91M199 91h38V44h42M237 91v49h42" stroke="#777" stroke-width="1.5" fill="none"/>
+<g fill="#202020" stroke="#666"><rect x="7" y="20" width="49" height="48" rx="5"/><rect x="7" y="116" width="49" height="48" rx="5"/><rect x="279" y="20" width="49" height="48" rx="5"/><rect x="279" y="116" width="49" height="48" rx="5"/></g>
+<g stroke="#aaa" fill="none" stroke-width="1.5"><path d="M20 33h22M20 42h22M20 51h14M20 129h22M20 138h22M20 147h14M290 43l8 8 17-19"/><circle cx="303" cy="132" r="5"/><path d="M293 151c0-13 21-13 21 0"/></g>
+<rect x="140" y="58" width="59" height="67" rx="7" fill="#f68d33"/>
+<g stroke="#171717" stroke-width="2"><path d="M152 75h35M152 91h35M152 107h35"/><circle cx="164" cy="75" r="4" fill="#f68d33"/><circle cx="180" cy="91" r="4" fill="#f68d33"/><circle cx="160" cy="107" r="4" fill="#f68d33"/></g>
+</svg>
