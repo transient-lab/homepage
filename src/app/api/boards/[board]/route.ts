@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkAdminPassword, createPost, isBoard, listPosts } from "@/lib/board-store";
+import { sanitizeCareerMeta, type CareerMeta } from "@/lib/careers";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,15 @@ export async function POST(
     return NextResponse.json({ error: "관리자 비밀번호가 올바르지 않습니다" }, { status: 401 });
   }
 
-  const post = await createPost(board, { title: body.title, content: body.content });
+  let meta: CareerMeta | undefined;
+  if (board === "careers") {
+    const parsed = sanitizeCareerMeta(body.meta);
+    if (!parsed) {
+      return NextResponse.json({ error: "직군, 마감일, 모집 상태를 확인해주세요" }, { status: 400 });
+    }
+    meta = parsed;
+  }
+
+  const post = await createPost(board, { title: body.title, content: body.content, meta });
   return NextResponse.json(post, { status: 201 });
 }

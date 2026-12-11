@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Post } from "@/lib/board-store";
 import { BoardWriteForm } from "@/components/board/write-form";
+import { deadlineLabel, isCareerOpen } from "@/lib/careers";
+import { CareerStatusBadge } from "@/components/careers/status-badge";
 
 /**
  * Admin-only surface for a board: nothing is shown until the admin password
@@ -107,6 +109,22 @@ function ManageList({
     }
   };
 
+  const toggleStatus = async (p: Post) => {
+    if (!p.meta) return;
+    const status = p.meta.status === "open" ? "closed" : "open";
+    const res = await fetch(`/api/boards/${board}/${p.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password, meta: { ...p.meta, status } }),
+    });
+    if (res.ok) {
+      await load();
+      router.refresh();
+    } else {
+      window.alert("상태 변경에 실패했습니다");
+    }
+  };
+
   if (!posts) return null;
 
   return (
@@ -124,10 +142,24 @@ function ManageList({
               <span className="text-xs text-muted w-24 shrink-0">
                 {p.createdAt.slice(0, 10)}
               </span>
+              {board === "careers" && <CareerStatusBadge open={isCareerOpen(p.meta)} />}
               <span className="font-medium truncate">{p.title}</span>
+              {board === "careers" && p.meta && (
+                <>
+                  <span className="ml-auto text-xs text-muted shrink-0">
+                    {p.meta.role} · {deadlineLabel(p.meta)}
+                  </span>
+                  <button
+                    onClick={() => toggleStatus(p)}
+                    className="text-xs text-muted/70 hover:text-primary transition-colors shrink-0"
+                  >
+                    {p.meta.status === "open" ? "마감 처리" : "모집 재개"}
+                  </button>
+                </>
+              )}
               <button
                 onClick={() => remove(p.id, p.title)}
-                className="ml-auto text-xs text-muted/70 hover:text-red-500 transition-colors shrink-0"
+                className={`${board === "careers" && p.meta ? "" : "ml-auto "}text-xs text-muted/70 hover:text-red-500 transition-colors shrink-0`}
               >
                 삭제
               </button>

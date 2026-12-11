@@ -19,6 +19,10 @@ export function BoardWriteForm({
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [password, setPassword] = useState(presetPassword ?? "");
+  const isCareers = board === "careers";
+  const [role, setRole] = useState("");
+  const [deadline, setDeadline] = useState("");
+  const [status, setStatus] = useState<"open" | "closed">("open");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -29,7 +33,12 @@ export function BoardWriteForm({
     const res = await fetch(`/api/boards/${board}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, content, password }),
+      body: JSON.stringify({
+        title,
+        content,
+        password,
+        ...(isCareers ? { meta: { role, deadline, status } } : {}),
+      }),
     });
     setBusy(false);
     if (res.ok) {
@@ -57,9 +66,56 @@ export function BoardWriteForm({
           required
           maxLength={200}
           className={field}
-          placeholder="공지 제목"
+          placeholder="제목"
         />
       </div>
+
+      {isCareers && (
+        <div className="grid sm:grid-cols-3 gap-5">
+          <div>
+            <label htmlFor="bw-role" className="block text-xs font-semibold tracking-widest text-muted uppercase mb-2">
+              직군
+            </label>
+            <input
+              id="bw-role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              required
+              maxLength={60}
+              className={field}
+              placeholder="예: 프론트엔드 개발"
+            />
+          </div>
+          <div>
+            <label htmlFor="bw-deadline" className="block text-xs font-semibold tracking-widest text-muted uppercase mb-2">
+              마감일
+            </label>
+            <input
+              id="bw-deadline"
+              type="date"
+              value={deadline}
+              onChange={(e) => setDeadline(e.target.value)}
+              className={field}
+              aria-describedby="bw-deadline-hint"
+            />
+            <p id="bw-deadline-hint" className="mt-1.5 text-xs text-muted">비워두면 상시채용</p>
+          </div>
+          <div>
+            <label htmlFor="bw-status" className="block text-xs font-semibold tracking-widest text-muted uppercase mb-2">
+              모집 상태
+            </label>
+            <select
+              id="bw-status"
+              value={status}
+              onChange={(e) => setStatus(e.target.value as "open" | "closed")}
+              className={field}
+            >
+              <option value="open">모집중</option>
+              <option value="closed">마감</option>
+            </select>
+          </div>
+        </div>
+      )}
 
       <div>
         <label htmlFor="bw-content" className="block text-xs font-semibold tracking-widest text-muted uppercase mb-2">
@@ -72,7 +128,7 @@ export function BoardWriteForm({
           required
           rows={14}
           className={`${field} resize-y leading-relaxed`}
-          placeholder="내용을 입력하세요. 줄바꿈이 그대로 반영됩니다."
+          placeholder={isCareers ? "주요 업무, 자격 요건, 우대 사항, 전형 절차 등을 입력하세요. 줄바꿈이 그대로 반영됩니다." : "내용을 입력하세요. 줄바꿈이 그대로 반영됩니다."}
         />
       </div>
 
