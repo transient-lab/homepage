@@ -144,7 +144,11 @@ function ManageList({
               </span>
               {board === "careers" && <CareerStatusBadge open={isCareerOpen(p.meta)} />}
               <span className="font-medium truncate">{p.title}</span>
-              {board === "careers" && p.meta && (
+              {p.fromCode ? (
+                <span className="ml-auto text-xs text-muted shrink-0">
+                  {p.meta ? `${p.meta.role} · ${deadlineLabel(p.meta)} · ` : ""}코드로 관리
+                </span>
+              ) : board === "careers" && p.meta && (
                 <>
                   <span className="ml-auto text-xs text-muted shrink-0">
                     {p.meta.role} · {deadlineLabel(p.meta)}
@@ -157,12 +161,12 @@ function ManageList({
                   </button>
                 </>
               )}
-              <button
+              {!p.fromCode && <button
                 onClick={() => remove(p.id, p.title)}
                 className={`${board === "careers" && p.meta ? "" : "ml-auto "}text-xs text-muted/70 hover:text-red-500 transition-colors shrink-0`}
               >
                 삭제
-              </button>
+              </button>}
             </li>
           ))}
         </ul>

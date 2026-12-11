@@ -3,6 +3,7 @@ import { createHash, timingSafeEqual } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 import type { CareerMeta } from "@/lib/careers";
+import { CAREER_POSTINGS } from "@/lib/careers-postings";
 
 /**
  * Minimal reusable board storage.
@@ -22,6 +23,8 @@ export type Post = {
   createdAt: string; // ISO
   /** Only set on the careers board. */
   meta?: CareerMeta;
+  /** Defined in code (src/lib/careers-postings.ts); not editable from the admin UI. */
+  fromCode?: true;
 };
 
 export const BOARDS = {
@@ -71,14 +74,19 @@ async function writeAll(board: BoardSlug, posts: Post[]): Promise<void> {
   await fs.writeFile(localPath(board), body, "utf8");
 }
 
+/** Postings defined in code for a board (currently careers only). */
+function codePosts(board: BoardSlug): Post[] {
+  return board === "careers" ? CAREER_POSTINGS : [];
+}
+
 export async function listPosts(board: BoardSlug): Promise<Post[]> {
-  const posts = await readAll(board);
+  const posts = [...(await readAll(board)), ...codePosts(board)];
   return posts.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export async function getPost(board: BoardSlug, id: string): Promise<Post | null> {
   const posts = await readAll(board);
-  return posts.find((p) => p.id === id) ?? null;
+  return posts.find((p) => p.id === id) ?? codePosts(board).find((p) => p.id === id) ?? null;
 }
 
 export async function createPost(

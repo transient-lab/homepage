@@ -27,7 +27,8 @@ test("open status follows manual close and KST deadline (inclusive)", () => {
 test("validates applications", () => {
   assert.equal(validateApplication(sample)?.name, "지원자");
   assert.equal(validateApplication({ ...sample, link: "" })?.link, "");
-  for (const patch of [{ consent: false }, { postId: "../x" }, { email: "no" }, { phone: "abc" }, { link: "javascript:alert(1)" }, { message: "짧음" }, { name: 1 }]) {
+  assert.equal(validateApplication({ ...sample, message: "가".repeat(500) })?.message.length, 500);
+  for (const patch of [{ consent: false }, { postId: "../x" }, { email: "no" }, { phone: "abc" }, { link: "javascript:alert(1)" }, { message: "짧음" }, { message: "가".repeat(501) }, { name: 1 }]) {
     assert.equal(validateApplication({ ...sample, ...patch }), null, JSON.stringify(patch));
   }
 });
