@@ -72,7 +72,7 @@ export function validateApplication(value: unknown): Application | null {
       return null;
     }
   }
-  if (message.length < 10 || message.length > 4000) return null;
+  if (message.length < 10 || message.length > 500) return null;
   return { postId, name, email, phone, link, message, consent: true };
 }
 
